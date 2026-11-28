@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="260" viewBox="0 0 1200 260" role="img" aria-labelledby="title description">
+  <title id="title">Aung Pyae Sone</title>
+  <desc id="description">Animated gradient banner for a full-stack web and mobile developer</desc>
+
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#020617">
+        <animate attributeName="stop-color" values="#020617;#0f172a;#1e3a8a;#020617" dur="12s" repeatCount="indefinite"/>
+      </stop>
+      <stop offset="55%" stop-color="#1d4ed8">
+        <animate attributeName="stop-color" values="#1d4ed8;#2563eb;#7c3aed;#1d4ed8" dur="12s" repeatCount="indefinite"/>
+      </stop>
+      <stop offset="100%" stop-color="#7c3aed">
+        <animate attributeName="stop-color" values="#7c3aed;#2563eb;#0ea5e9;#7c3aed" dur="12s" repeatCount="indefinite"/>
+      </stop>
+    </linearGradient>
+
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="5" stdDeviation="7" flood-color="#020617" flood-opacity="0.55"/>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="260" rx="24" fill="url(#background)"/>
+  <ellipse cx="850" cy="70" rx="360" ry="230" fill="url(#glow)">
+    <animate attributeName="cx" values="850;700;950;850" dur="14s" repeatCount="indefinite"/>
+  </ellipse>
+
+  <g fill="#ffffff" fill-opacity="0.78">
+    <circle cx="85" cy="-20" r="5"><animateTransform attributeName="transform" type="translate" values="0 0;18 300" dur="7s" repeatCount="indefinite"/></circle>
+    <circle cx="175" cy="-35" r="3"><animateTransform attributeName="transform" type="translate" values="0 0;-10 320" dur="9s" repeatCount="indefinite"/></circle>
+    <circle cx="270" cy="-10" r="6"><animateTransform attributeName="transform" type="translate" values="0 0;22 290" dur="8s" repeatCount="indefinite"/></circle>
+    <circle cx="360" cy="-45" r="4"><animateTransform attributeName="transform" type="translate" values="0 0;-18 330" dur="10s" repeatCount="indefinite"/></circle>
+    <circle cx="465" cy="-25" r="3"><animateTransform attributeName="transform" type="translate" values="0 0;12 300" dur="6.5s" repeatCount="indefinite"/></circle>
+    <circle cx="580" cy="-55" r="5"><animateTransform attributeName="transform" type="translate" values="0 0;-15 340" dur="11s" repeatCount="indefinite"/></circle>
+    <circle cx="690" cy="-15" r="4"><animateTransform attributeName="transform" type="translate" values="0 0;20 300" dur="8.5s" repeatCount="indefinite"/></circle>
+    <circle cx="800" cy="-40" r="6"><animateTransform attributeName="transform" type="translate" values="0 0;-20 330" dur="10.5s" repeatCount="indefinite"/></circle>
+    <circle cx="915" cy="-20" r="3"><animateTransform attributeName="transform" type="translate" values="0 0;16 300" dur="7.5s" repeatCount="indefinite"/></circle>
+    <circle cx="1020" cy="-50" r="5"><animateTransform attributeName="transform" type="translate" values="0 0;-12 330" dur="9.5s" repeatCount="indefinite"/></circle>
+    <circle cx="1120" cy="-30" r="4"><animateTransform attributeName="transform" type="translate" values="0 0;15 310" dur="8s" repeatCount="indefinite"/></circle>
+  </g>
+
+  <g text-anchor="middle" filter="url(#shadow)">
+    <text x="600" y="115" fill="#ffffff" font-family="Fira Code, JetBrains Mono, monospace" font-size="58" font-weight="700">
+      Aung Pyae Sone
+    </text>
+    <rect x="390" y="137" width="420" height="3" rx="1.5" fill="#93c5fd">
+      <animate attributeName="width" values="420;300;420" dur="4s" repeatCount="indefinite"/>
+      <animate attributeName="x" values="390;450;390" dur="4s" repeatCount="indefinite"/>
+    </rect>
+    <text x="600" y="182" fill="#dbeafe" font-family="Fira Code, JetBrains Mono, monospace" font-size="21" font-weight="600">
+      FULL-STACK WEB &amp; MOBILE DEVELOPER
+    </text>
+  </g>
+</svg>

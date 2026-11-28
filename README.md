@@ -1,9 +1,7 @@
 <div align="center">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=700&size=42&duration=2500&pause=1000&color=60A5FA&center=true&vCenter=true&repeat=true&width=820&height=90&lines=Aung+Pyae+Sone" alt="Aung Pyae Sone" />
-</div>
-
-<div align="center">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=20&duration=2800&pause=1000&color=F8FAFC&center=true&vCenter=true&repeat=true&width=820&height=55&lines=Full-Stack+Web+%26+Mobile+Developer;Next.js+%7C+React+%7C+React+Native;Laravel+%7C+Node.js+%7C+TypeScript;AWS+%7C+Ubuntu+%7C+Nginx;Master%27s+Student+at+UCSY" alt="Professional introduction" />
+  <a href="https://github.com/AungPyaeSoneUCS">
+    <img src="./assets/profile-banner.svg" alt="Aung Pyae Sone - Full-Stack Web and Mobile Developer" width="100%" />
+  </a>
 </div>
 
 <div align="center">
