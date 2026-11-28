@@ -1,0 +1,666 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aung Pyae Sone — Interactive Profile</title>
+  <meta name="description" content="Interactive developer profile for Aung Pyae Sone — full-stack web and mobile developer, UCSY master's student.">
+  <style>
+    :root {
+      --bg: #050816;
+      --bg-soft: #0b1224;
+      --header-bg: rgba(5, 8, 22, .78);
+      --card: rgba(15, 23, 42, .72);
+      --border: rgba(148, 163, 184, .18);
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --accent: #60a5fa;
+      --accent-2: #a78bfa;
+      --accent-3: #22d3ee;
+      --shadow: 0 24px 60px rgba(2, 6, 23, .45);
+      --radius: 20px;
+    }
+
+    html[data-theme="light"] {
+      --bg: #f1f5f9;
+      --bg-soft: #e2e8f0;
+      --header-bg: rgba(241, 245, 249, .82);
+      --card: rgba(255, 255, 255, .8);
+      --border: rgba(15, 23, 42, .12);
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #2563eb;
+      --accent-2: #7c3aed;
+      --accent-3: #0891b2;
+      --shadow: 0 20px 50px rgba(15, 23, 42, .12);
+    }
+
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+
+    html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--text);
+      background:
+        radial-gradient(900px 600px at 8% -8%, rgba(37, 99, 235, .28), transparent 62%),
+        radial-gradient(760px 520px at 95% 8%, rgba(124, 58, 237, .24), transparent 60%),
+        radial-gradient(680px 520px at 50% 100%, rgba(8, 145, 178, .13), transparent 65%),
+        var(--bg);
+      font-family: "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.65;
+      transition: background .4s ease, color .4s ease;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      opacity: .14;
+      background-image:
+        linear-gradient(var(--border) 1px, transparent 1px),
+        linear-gradient(90deg, var(--border) 1px, transparent 1px);
+      background-size: 56px 56px;
+    }
+
+    a { color: inherit; }
+    .container { width: min(1120px, 92%); margin-inline: auto; }
+    .mono { font-family: "JetBrains Mono", "Cascadia Code", Consolas, monospace; }
+
+    .gradient-text {
+      background: linear-gradient(100deg, var(--accent), var(--accent-2) 55%, var(--accent-3));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .progress {
+      position: fixed;
+      inset: 0 auto auto 0;
+      height: 3px;
+      width: 0;
+      z-index: 100;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2), var(--accent-3));
+      box-shadow: 0 0 14px rgba(96, 165, 250, .7);
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--header-bg);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav { display: flex; align-items: center; gap: 20px; min-height: 68px; }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 800; letter-spacing: -.02em; }
+
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 11px;
+      color: #fff;
+      font-size: .78rem;
+      letter-spacing: .04em;
+      background: linear-gradient(135deg, #2563eb, #7c3aed);
+      box-shadow: 0 8px 18px rgba(37, 99, 235, .35);
+    }
+
+    .nav-links { display: flex; gap: 22px; margin-left: auto; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: .88rem; font-weight: 600; transition: color .2s; }
+    .nav-links a:hover { color: var(--accent); }
+
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-size: 1.05rem;
+      cursor: pointer;
+      transition: transform .2s, border-color .2s;
+    }
+    .icon-btn:hover { transform: rotate(-12deg); border-color: var(--accent); }
+
+    .hero { position: relative; padding: 88px 0 68px; }
+    .hero-grid { display: grid; grid-template-columns: 1.2fr .8fr; gap: 52px; align-items: center; }
+    .eyebrow { margin: 0 0 8px; color: var(--accent); font-size: .78rem; font-weight: 800; letter-spacing: .24em; }
+
+    .hero h1 { margin: 0; font-size: clamp(2.6rem, 6vw, 4.5rem); line-height: 1.05; letter-spacing: -.045em; }
+    .typing-line { min-height: 38px; margin: 18px 0 12px; font-size: clamp(1.05rem, 2.2vw, 1.4rem); font-weight: 700; }
+    .cursor { color: var(--accent); animation: blink 1s steps(2, start) infinite; }
+    @keyframes blink { to { visibility: hidden; } }
+
+    .hero-text { max-width: 620px; color: var(--muted); margin: 0 0 26px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: 999px;
+      font-size: .9rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+    }
+    .btn:hover { transform: translateY(-3px); }
+    .btn-primary { color: #fff; background: linear-gradient(100deg, #2563eb, #7c3aed); box-shadow: 0 12px 28px rgba(37, 99, 235, .3); }
+    .btn-ghost { border: 1px solid var(--border); background: var(--card); }
+    .btn-ghost:hover { border-color: var(--accent); }
+
+    .social-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+    .social-row a { color: var(--muted); font-size: .82rem; font-weight: 600; text-decoration: none; border-bottom: 1px dashed var(--border); }
+    .social-row a:hover { color: var(--accent); border-color: var(--accent); }
+
+    .glass {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(18px);
+    }
+
+    .profile-card { position: relative; padding: 30px; overflow: hidden; }
+    .profile-card::after {
+      content: "";
+      position: absolute;
+      width: 220px;
+      height: 220px;
+      right: -90px;
+      top: -100px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(96, 165, 250, .34), transparent 68%);
+      animation: float 8s ease-in-out infinite alternate;
+    }
+    @keyframes float { from { transform: translate(0, 0); } to { transform: translate(-30px, 34px); } }
+
+    .status { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); font-size: .8rem; }
+    .status-dot { width: 9px; height: 9px; border-radius: 50%; background: #34d399; box-shadow: 0 0 0 5px rgba(52, 211, 153, .16); animation: pulse 2.4s ease-in-out infinite; }
+    @keyframes pulse { 50% { opacity: .45; } }
+
+    .avatar {
+      display: grid;
+      place-items: center;
+      width: 74px;
+      height: 74px;
+      margin: 22px 0 16px;
+      border-radius: 22px;
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: #fff;
+      background: linear-gradient(135deg, #1d4ed8, #7c3aed);
+      box-shadow: 0 14px 30px rgba(37, 99, 235, .32);
+    }
+
+    .profile-card h2 { margin: 0 0 8px; font-size: 1.35rem; }
+    .profile-card > p { margin: 0 0 18px; color: var(--muted); font-size: .92rem; }
+    .mini-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 0 0 20px; }
+    .mini-stats div { padding: 12px 10px; border-radius: 14px; border: 1px solid var(--border); background: rgba(148, 163, 184, .06); text-align: center; }
+    .mini-stats dt { color: var(--muted); font-size: .68rem; text-transform: uppercase; letter-spacing: .08em; }
+    .mini-stats dd { margin: 4px 0 0; font-size: .92rem; font-weight: 800; }
+    .code-line { padding: 12px 14px; border-radius: 12px; border: 1px solid var(--border); color: var(--accent); font-size: .78rem; background: rgba(2, 6, 23, .28); }
+
+    .section { padding: 58px 0; border-top: 1px solid var(--border); }
+    .section-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 14px; margin-bottom: 26px; }
+    .section-kicker { color: var(--accent); font-size: .72rem; font-weight: 800; letter-spacing: .22em; text-transform: uppercase; }
+    .section h2 { margin: 4px 0 0; font-size: clamp(1.7rem, 3.4vw, 2.35rem); letter-spacing: -.03em; }
+    .section-lede { max-width: 720px; color: var(--muted); margin: 0 0 24px; }
+
+    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 16px; }
+    .stat-card { padding: 22px; }
+    .stat-icon { font-size: 1.4rem; }
+    .stat-value { display: block; margin-top: 8px; font-size: 1.05rem; font-weight: 800; }
+    .stat-label { color: var(--muted); font-size: .82rem; }
+
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
+    .filter-btn {
+      padding: 7px 15px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--muted);
+      font: inherit;
+      font-size: .82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all .2s ease;
+    }
+    .filter-btn:hover { color: var(--text); border-color: var(--accent); }
+    .filter-btn.active { color: #fff; border-color: transparent; background: linear-gradient(100deg, #2563eb, #7c3aed); }
+
+    .chips { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+    .chip { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 14px; border: 1px solid var(--border); background: var(--card); font-size: .87rem; font-weight: 600; }
+    .chip i { width: 8px; height: 8px; border-radius: 50%; background: linear-gradient(135deg, var(--accent), var(--accent-2)); }
+
+    .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(295px, 1fr)); gap: 18px; }
+    .project-card { display: block; overflow: hidden; text-decoration: none; transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease; }
+    .project-card:hover { transform: translateY(-6px); border-color: var(--accent); box-shadow: 0 26px 55px rgba(2, 6, 23, .4); }
+    .project-thumb { height: 7px; background: linear-gradient(90deg, var(--c1), var(--c2)); }
+    .project-body { padding: 22px; }
+    .project-tag { color: var(--accent); font-size: .7rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+    .project-body h3 { margin: 6px 0 8px; font-size: 1.12rem; }
+    .project-body p { color: var(--muted); font-size: .88rem; margin: 0 0 14px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tags span { padding: 3px 9px; border-radius: 999px; border: 1px solid var(--border); color: var(--muted); font-size: .7rem; }
+    .project-link { display: inline-block; margin-top: 16px; color: var(--accent); font-size: .82rem; font-weight: 800; }
+
+    .timeline { position: relative; padding-left: 30px; }
+    .timeline::before { content: ""; position: absolute; left: 7px; top: 10px; bottom: 10px; width: 2px; background: linear-gradient(var(--accent), var(--accent-2), var(--accent-3)); }
+    .timeline-item { position: relative; padding: 0 0 24px; }
+    .timeline-item:last-child { padding-bottom: 0; }
+    .timeline-item::before { content: ""; position: absolute; left: -29px; top: 7px; width: 14px; height: 14px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 5px rgba(96, 165, 250, .16); }
+    .timeline-card { padding: 20px 22px; }
+    .timeline-card h3 { margin: 0 0 4px; font-size: 1.05rem; }
+    .timeline-card p { margin: 0; color: var(--muted); font-size: .86rem; }
+
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .contact-card { padding: 26px; }
+    .contact-card h3 { margin: 0 0 8px; }
+    .contact-card p { color: var(--muted); font-size: .9rem; margin: 0 0 18px; }
+    .contact-list { list-style: none; padding: 0; margin: 0; }
+    .contact-list li { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--border); font-size: .88rem; }
+    .contact-list li:last-child { border-bottom: 0; }
+    .contact-list span { color: var(--muted); }
+    .contact-list a { color: var(--accent); text-decoration: none; font-weight: 600; }
+
+    footer { padding: 34px 0 46px; border-top: 1px solid var(--border); color: var(--muted); font-size: .84rem; text-align: center; }
+    footer a { color: var(--accent); text-decoration: none; }
+
+    .to-top {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-size: 1.2rem;
+      cursor: pointer;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .25s ease, transform .25s ease;
+      backdrop-filter: blur(12px);
+    }
+    .to-top.show { opacity: 1; pointer-events: auto; }
+    .to-top:hover { transform: translateY(-4px); border-color: var(--accent); }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 28px;
+      z-index: 120;
+      padding: 11px 20px;
+      border-radius: 999px;
+      color: #fff;
+      background: #0f172a;
+      font-size: .85rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transform: translate(-50%, 18px);
+      transition: opacity .25s ease, transform .25s ease;
+    }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+    .reveal { opacity: 0; transform: translateY(22px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    @media (max-width: 820px) {
+      .hero-grid, .contact-grid { grid-template-columns: 1fr; }
+      .hero { padding-top: 62px; }
+      .nav-links { display: none; }
+      .icon-btn { margin-left: auto; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .001ms !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
+      .reveal { opacity: 1 !important; transform: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <nav class="nav container" aria-label="Main navigation">
+      <a class="brand" href="#top"><span class="brand-mark">AP</span><span>Aung Pyae Sone</span></a>
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#stack">Stack</a>
+        <a href="#work">Projects</a>
+        <a href="#education">Education</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <button class="icon-btn" id="themeToggle" type="button" aria-label="Switch to light theme" title="Toggle theme">☀</button>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <p class="eyebrow">HELLO, I'M</p>
+          <h1>Aung <span class="gradient-text">Pyae Sone</span></h1>
+          <p class="typing-line mono"><span id="typed">Full-stack web developer</span><span class="cursor" aria-hidden="true">|</span></p>
+          <p class="hero-text">Computer Science graduate and full-stack developer building dependable, scalable, polished digital products — from modern web platforms to cross-platform mobile apps and self-hosted infrastructure.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#work">Explore projects <span aria-hidden="true">→</span></a>
+            <a class="btn btn-ghost" href="https://github.com/AungPyaeSoneUCS" target="_blank" rel="noopener">GitHub profile</a>
+          </div>
+          <div class="social-row">
+            <a href="https://www.linkedin.com/in/AungPyaeSoneUCS" target="_blank" rel="noopener">LinkedIn</a>
+            <a href="mailto:aungpyaesone.ucsm@gmail.com">Email</a>
+            <a href="tel:+959674000113">Phone</a>
+            <a href="https://t.me/+959674000113" target="_blank" rel="noopener">Telegram</a>
+          </div>
+        </div>
+
+        <aside class="profile-card glass reveal" aria-label="Developer snapshot">
+          <span class="status"><span class="status-dot" aria-hidden="true"></span>Open to collaboration</span>
+          <div class="avatar" aria-hidden="true">AP</div>
+          <h2>Building with purpose</h2>
+          <p>Currently pursuing a master's degree at the University of Computer Studies, Yangon while shipping real-world products.</p>
+          <dl class="mini-stats">
+            <div><dt>Focus</dt><dd>Web</dd></div>
+            <div><dt>Mobile</dt><dd>Apps</dd></div>
+            <div><dt>Cloud</dt><dd>DevOps</dd></div>
+          </dl>
+          <div class="code-line mono">const goal = "technology with impact";</div>
+        </aside>
+      </div>
+    </section>
+
+    <div class="container">
+      <section class="section reveal" id="about">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">01 / Introduction</p>
+            <h2>About me</h2>
+          </div>
+        </div>
+        <p class="section-lede">I turn ideas into production-ready software. My work spans learning platforms, community systems, digital archives, and developer utilities — with attention to clean architecture, practical UX, and dependable deployment.</p>
+        <div class="stats-grid">
+          <div class="stat-card glass"><span class="stat-icon" aria-hidden="true">🎯</span><span class="stat-value">Full-stack web</span><span class="stat-label">React · Next.js · Laravel</span></div>
+          <div class="stat-card glass"><span class="stat-icon" aria-hidden="true">📱</span><span class="stat-value">Mobile apps</span><span class="stat-label">React Native · Expo</span></div>
+          <div class="stat-card glass"><span class="stat-icon" aria-hidden="true">☁️</span><span class="stat-value">Cloud &amp; servers</span><span class="stat-label">AWS · Ubuntu · Nginx</span></div>
+          <div class="stat-card glass"><span class="stat-icon" aria-hidden="true">🎓</span><span class="stat-value">MSc at UCSY</span><span class="stat-label">Yangon, Myanmar</span></div>
+        </div>
+      </section>
+
+      <section class="section reveal" id="stack">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">02 / Toolkit</p>
+            <h2>Technology arsenal</h2>
+          </div>
+          <div class="filters" data-group="skills" role="group" aria-label="Filter technologies">
+            <button class="filter-btn active" type="button" data-group="skills" data-filter="all">All</button>
+            <button class="filter-btn" type="button" data-group="skills" data-filter="frontend">Frontend</button>
+            <button class="filter-btn" type="button" data-group="skills" data-filter="backend">Backend</button>
+            <button class="filter-btn" type="button" data-group="skills" data-filter="mobile">Mobile</button>
+            <button class="filter-btn" type="button" data-group="skills" data-filter="data">Data</button>
+            <button class="filter-btn" type="button" data-group="skills" data-filter="infra">Infra</button>
+          </div>
+        </div>
+        <div class="chips">
+          <div class="chip" data-filter-item="skills" data-category="frontend"><i aria-hidden="true"></i>TypeScript</div>
+          <div class="chip" data-filter-item="skills" data-category="frontend"><i aria-hidden="true"></i>JavaScript</div>
+          <div class="chip" data-filter-item="skills" data-category="frontend"><i aria-hidden="true"></i>React</div>
+          <div class="chip" data-filter-item="skills" data-category="frontend"><i aria-hidden="true"></i>Next.js</div>
+          <div class="chip" data-filter-item="skills" data-category="frontend"><i aria-hidden="true"></i>Tailwind CSS</div>
+          <div class="chip" data-filter-item="skills" data-category="backend"><i aria-hidden="true"></i>Node.js</div>
+          <div class="chip" data-filter-item="skills" data-category="backend"><i aria-hidden="true"></i>Laravel</div>
+          <div class="chip" data-filter-item="skills" data-category="backend"><i aria-hidden="true"></i>PHP</div>
+          <div class="chip" data-filter-item="skills" data-category="backend"><i aria-hidden="true"></i>Java</div>
+          <div class="chip" data-filter-item="skills" data-category="mobile"><i aria-hidden="true"></i>React Native</div>
+          <div class="chip" data-filter-item="skills" data-category="data"><i aria-hidden="true"></i>MongoDB</div>
+          <div class="chip" data-filter-item="skills" data-category="data"><i aria-hidden="true"></i>MySQL</div>
+          <div class="chip" data-filter-item="skills" data-category="data"><i aria-hidden="true"></i>PostgreSQL</div>
+          <div class="chip" data-filter-item="skills" data-category="infra"><i aria-hidden="true"></i>AWS</div>
+          <div class="chip" data-filter-item="skills" data-category="infra"><i aria-hidden="true"></i>Ubuntu</div>
+          <div class="chip" data-filter-item="skills" data-category="infra"><i aria-hidden="true"></i>Nginx</div>
+        </div>
+      </section>
+
+      <section class="section reveal" id="work">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">03 / Selected work</p>
+            <h2>Featured projects</h2>
+          </div>
+          <div class="filters" data-group="projects" role="group" aria-label="Filter projects">
+            <button class="filter-btn active" type="button" data-group="projects" data-filter="all">All</button>
+            <button class="filter-btn" type="button" data-group="projects" data-filter="learning">Learning</button>
+            <button class="filter-btn" type="button" data-group="projects" data-filter="utility">Utilities</button>
+            <button class="filter-btn" type="button" data-group="projects" data-filter="community">Community</button>
+            <button class="filter-btn" type="button" data-group="projects" data-filter="archive">Archive</button>
+          </div>
+        </div>
+        <div class="projects-grid">
+          <a class="project-card glass" data-filter-item="projects" data-category="learning" style="--c1:#1d4ed8;--c2:#7c3aed" href="https://burmeseprogramming.vercel.app/" target="_blank" rel="noopener">
+            <div class="project-thumb" aria-hidden="true"></div>
+            <div class="project-body"><span class="project-tag">Learning platform</span><h3>Burmese Programming</h3><p>Helping Burmese-speaking developers learn modern web development in their own language.</p><div class="tags"><span>Next.js</span><span>React</span><span>TypeScript</span></div><span class="project-link">Visit live site →</span></div>
+          </a>
+          <a class="project-card glass" data-filter-item="projects" data-category="utility" style="--c1:#0e7490;--c2:#22d3ee" href="https://myanmarfont.vercel.app/" target="_blank" rel="noopener">
+            <div class="project-thumb" aria-hidden="true"></div>
+            <div class="project-body"><span class="project-tag">Web utility</span><h3>Myanmar Font</h3><p>Explore, compare, and preview Myanmar typefaces directly in the browser.</p><div class="tags"><span>JavaScript</span><span>CSS</span></div><span class="project-link">Visit live site →</span></div>
+          </a>
+          <a class="project-card glass" data-filter-item="projects" data-category="community" style="--c1:#4338ca;--c2:#a78bfa" href="https://alumni.ucsh.edu.mm" target="_blank" rel="noopener">
+            <div class="project-thumb" aria-hidden="true"></div>
+            <div class="project-body"><span class="project-tag">Community</span><h3>Alumni Network</h3><p>A university alumni platform for profiles, community, and professional networking.</p><div class="tags"><span>Laravel</span><span>MySQL</span></div><span class="project-link">Visit live site →</span></div>
+          </a>
+          <a class="project-card glass" data-filter-item="projects" data-category="archive" style="--c1:#065f46;--c2:#34d399" href="https://nwenyein.vercel.app/" target="_blank" rel="noopener">
+            <div class="project-thumb" aria-hidden="true"></div>
+            <div class="project-body"><span class="project-tag">Digital archive</span><h3>Nwe Nyein Hill Monastery</h3><p>Preserving media, history, and library resources with an easy-to-manage archive.</p><div class="tags"><span>Web</span><span>Admin dashboard</span></div><span class="project-link">Visit live site →</span></div>
+          </a>
+          <a class="project-card glass" data-filter-item="projects" data-category="utility" style="--c1:#9a3412;--c2:#fb923c" href="https://myanmarunicodefonts.vercel.app/" target="_blank" rel="noopener">
+            <div class="project-thumb" aria-hidden="true"></div>
+            <div class="project-body"><span class="project-tag">Open source utility</span><h3>Myanmar Unicode Fonts</h3><p>Browse and test Unicode font collections before using them in your projects.</p><div class="tags"><span>TypeScript</span><span>Fonts</span></div><span class="project-link">Visit live site →</span></div>
+          </a>
+          <a class="project-card glass" data-filter-item="projects" data-category="learning" style="--c1:#be123c;--c2:#fb7185" href="https://titanedu.vercel.app/game" target="_blank" rel="noopener">
+            <div class="project-thumb" aria-hidden="true"></div>
+            <div class="project-body"><span class="project-tag">Education</span><h3>TitanEdu Game</h3><p>An interactive browser game that makes learning feel like play.</p><div class="tags"><span>React</span><span>Game</span></div><span class="project-link">Play now →</span></div>
+          </a>
+        </div>
+      </section>
+
+      <section class="section reveal" id="education">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">04 / Journey</p>
+            <h2>Education</h2>
+          </div>
+        </div>
+        <div class="timeline">
+          <div class="timeline-item"><div class="timeline-card glass"><h3>University of Computer Studies, Yangon</h3><p>Master's degree · currently pursuing</p></div></div>
+          <div class="timeline-item"><div class="timeline-card glass"><h3>University of Computer Studies, Hinthada</h3><p>Fourth year – final year</p></div></div>
+          <div class="timeline-item"><div class="timeline-card glass"><h3>University of Computer Studies, Banmaw</h3><p>First year – third year</p></div></div>
+        </div>
+      </section>
+
+      <section class="section reveal" id="contact">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">05 / Say hello</p>
+            <h2>Get in touch</h2>
+          </div>
+        </div>
+        <div class="contact-grid">
+          <div class="contact-card glass">
+            <h3>Let's build something useful</h3>
+            <p>Open to collaboration, learning opportunities, and interesting product ideas.</p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="mailto:aungpyaesone.ucsm@gmail.com">Send an email →</a>
+              <button class="btn btn-ghost" id="copyEmail" type="button">Copy email address</button>
+            </div>
+          </div>
+          <div class="contact-card glass">
+            <h3>Contact channels</h3>
+            <ul class="contact-list">
+              <li><span>Email</span><a href="mailto:aungpyaesone.ucsm@gmail.com">aungpyaesone.ucsm@gmail.com</a></li>
+              <li><span>Phone / Viber</span><a href="tel:+959674000113">09674000113</a></li>
+              <li><span>Telegram</span><a href="https://t.me/+959674000113" target="_blank" rel="noopener">@AungPyaeSoneUCS</a></li>
+              <li><span>GitHub</span><a href="https://github.com/AungPyaeSoneUCS" target="_blank" rel="noopener">AungPyaeSoneUCS</a></li>
+              <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/AungPyaeSoneUCS" target="_blank" rel="noopener">AungPyaeSoneUCS</a></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">© <span id="year">2026</span> Aung Pyae Sone · Crafted with HTML, CSS &amp; JavaScript · <a href="https://github.com/AungPyaeSoneUCS/AungPyaeSoneUCS">View source</a></div>
+  </footer>
+
+  <button class="to-top" id="toTop" type="button" aria-label="Back to top" title="Back to top">↑</button>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var themeBtn = document.getElementById('themeToggle');
+
+      function setTheme(theme) {
+        root.dataset.theme = theme;
+        try { localStorage.setItem('theme', theme); } catch (e) {}
+        var next = theme === 'dark' ? 'light' : 'dark';
+        themeBtn.textContent = next === 'light' ? '☀' : '☾';
+        themeBtn.setAttribute('aria-label', 'Switch to ' + next + ' theme');
+      }
+
+      var saved = null;
+      try { saved = localStorage.getItem('theme'); } catch (e) {}
+      if (saved === 'dark' || saved === 'light') {
+        setTheme(saved);
+      } else if (window.matchMedia('(prefers-color-scheme: light)').matches) {
+        setTheme('light');
+      }
+      themeBtn.addEventListener('click', function () {
+        setTheme(root.dataset.theme === 'dark' ? 'light' : 'dark');
+      });
+
+      var typed = document.getElementById('typed');
+      var roles = [
+        'Full-stack web developer',
+        'Mobile app developer',
+        'Cloud & DevOps explorer',
+        "Master's student at UCSY"
+      ];
+      if (!reduce) {
+        var role = 0, index = 0, deleting = false;
+        function step() {
+          var text = roles[role];
+          typed.textContent = deleting ? text.slice(0, index) : text.slice(0, index + 1);
+          if (!deleting && index === text.length) {
+            deleting = true;
+            setTimeout(step, 1500);
+            return;
+          }
+          if (deleting && index === 0) {
+            deleting = false;
+            role = (role + 1) % roles.length;
+            setTimeout(step, 350);
+            return;
+          }
+          index += deleting ? -1 : 1;
+          setTimeout(step, deleting ? 45 : 85);
+        }
+        setTimeout(step, 500);
+      } else {
+        typed.textContent = roles[0];
+      }
+
+      document.querySelectorAll('.filter-btn').forEach(function (button) {
+        button.addEventListener('click', function () {
+          var group = button.dataset.group;
+          var filter = button.dataset.filter;
+          document.querySelectorAll('.filter-btn[data-group="' + group + '"]').forEach(function (btn) {
+            btn.classList.toggle('active', btn === button);
+          });
+          document.querySelectorAll('[data-filter-item="' + group + '"]').forEach(function (item) {
+            item.hidden = filter !== 'all' && item.dataset.category !== filter;
+          });
+        });
+      });
+
+      function showToast(message) {
+        var toast = document.getElementById('toast');
+        toast.textContent = message;
+        toast.classList.add('show');
+        clearTimeout(showToast.timer);
+        showToast.timer = setTimeout(function () { toast.classList.remove('show'); }, 2200);
+      }
+
+      document.getElementById('copyEmail').addEventListener('click', function () {
+        var email = 'aungpyaesone.ucsm@gmail.com';
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(email)
+            .then(function () { showToast('Email copied to clipboard'); })
+            .catch(function () { legacyCopy(email); });
+        } else {
+          legacyCopy(email);
+        }
+      });
+
+      function legacyCopy(value) {
+        var input = document.createElement('textarea');
+        input.value = value;
+        input.setAttribute('readonly', '');
+        input.style.position = 'fixed';
+        input.style.opacity = '0';
+        document.body.appendChild(input);
+        input.select();
+        try { document.execCommand('copy'); showToast('Email copied to clipboard'); }
+        catch (e) { showToast('Copy failed — please select the email manually'); }
+        document.body.removeChild(input);
+      }
+
+      var reveals = document.querySelectorAll('.reveal');
+      if (reduce || !('IntersectionObserver' in window)) {
+        reveals.forEach(function (el) { el.classList.add('visible'); });
+      } else {
+        var observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12 });
+        reveals.forEach(function (el) { observer.observe(el); });
+      }
+
+      var progress = document.getElementById('progress');
+      var toTop = document.getElementById('toTop');
+      function onScroll() {
+        var max = document.documentElement.scrollHeight - window.innerHeight;
+        var percent = max > 0 ? (window.scrollY / max) * 100 : 0;
+        progress.style.width = percent + '%';
+        toTop.classList.toggle('show', window.scrollY > 420);
+      }
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+
+      toTop.addEventListener('click', function () {
+        window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+      });
+
+      document.getElementById('year').textContent = new Date().getFullYear();
+    })();
+  </script>
+</body>
+</html>

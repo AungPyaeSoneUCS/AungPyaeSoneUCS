@@ -1,7 +1,11 @@
 <div align="center">
-  <a href="https://github.com/AungPyaeSoneUCS">
-    <img src="./assets/profile-banner.svg" alt="Aung Pyae Sone - Full-Stack Web and Mobile Developer" width="100%" />
+  <a href="https://github.com/AungPyaeSoneUCS" aria-label="Aung Pyae Sone on GitHub">
+    <img src="./assets/profile-banner.svg" alt="Aung Pyae Sone — Full-Stack Web and Mobile Developer" width="100%" />
   </a>
+</div>
+
+<div align="center">
+  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=700&size=22&duration=2600&pause=1000&color=60A5FA&center=true&vCenter=true&repeat=true&width=780&height=56&lines=Building+scalable+web+platforms;Crafting+cross-platform+mobile+apps;Exploring+cloud+%26+self-hosted+systems;Master%27s+student+at+UCSY" alt="Currently building scalable web platforms, mobile apps and cloud systems" />
 </div>
 
 <div align="center">
@@ -16,12 +20,31 @@
 </div>
 
 <div align="center">
+  <a href="https://htmlpreview.github.io/?https://github.com/AungPyaeSoneUCS/AungPyaeSoneUCS/blob/main/assets/index.html" aria-label="Open the interactive profile">
+    <img src="https://img.shields.io/badge/OPEN-Interactive%20Profile-2563eb?style=for-the-badge" alt="Open interactive profile" />
+  </a>
+  <a href="./assets/index.html" aria-label="View the HTML source">
+    <img src="https://img.shields.io/badge/SOURCE-HTML%20%2B%20CSS%20%2B%20JS-7c3aed?style=for-the-badge" alt="View HTML, CSS and JavaScript source" />
+  </a>
+</div>
+
+<div align="center">
   <img src="https://komarev.com/ghpvc/?username=AungPyaeSoneUCS&style=for-the-badge&color=2563eb&label=PROFILE+VIEWS" alt="Profile views" />
 </div>
 
-## <img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Objects/Laptop.png" width="30" /> About Me
+<img src="./assets/section-divider.svg" width="100%" alt="" />
+
+## <img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Objects/Laptop.png" width="30" alt="" /> About Me
 
 Computer Science graduate and full-stack developer creating dependable, scalable, and polished digital products. My work spans modern web platforms, cross-platform mobile applications, educational systems, and self-hosted infrastructure. I am currently pursuing a master's degree at the University of Computer Studies, Yangon (UCSY).
+
+<table align="center" width="100%">
+  <tr>
+    <td align="center"><b>🎯 Focus</b><br>Full-stack web, mobile &amp; cloud</td>
+    <td align="center"><b>📍 Based in</b><br>Yangon, Myanmar</td>
+    <td align="center"><b>🎓 Currently</b><br>MSc student at UCSY</td>
+  </tr>
+</table>
 
 ```text
 const developer = {
@@ -32,24 +55,32 @@ const developer = {
 };
 ```
 
-## <img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Objects/Graduation-Cap.png" width="30" /> Education
+<img src="./assets/section-divider.svg" width="100%" alt="" />
+
+## <img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Objects/Graduation-Cap.png" width="30" alt="" /> Education
 
 | Institution | Period |
 | :--- | :--- |
-| **University of Computer Studies, Banmaw** | First Year - Third Year |
-| **University of Computer Studies, Hinthada** | Fourth Year - Final Year |
-| **University of Computer Studies, Yangon** | Master's Degree |
+| **University of Computer Studies, Yangon** | Master's Degree · in progress |
+| **University of Computer Studies, Hinthada** | Fourth Year – Final Year |
+| **University of Computer Studies, Banmaw** | First Year – Third Year |
 
-## <img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Objects/Incoming-Envelope.png" width="30" /> Contact
+## <img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Objects/Incoming-Envelope.png" width="30" alt="" /> Contact
 
 | Channel | Information |
 | :--- | :--- |
 | Phone | [09674000113](tel:+959674000113) |
-| Viber | 09674000113 |
-| Telegram | 09674000113 |
+| Viber | [09674000113](tel:+959674000113) |
+| Telegram | [@AungPyaeSoneUCS](https://t.me/+959674000113) |
 | Email | [aungpyaesone.ucsm@gmail.com](mailto:aungpyaesone.ucsm@gmail.com) |
+| GitHub | [AungPyaeSoneUCS](https://github.com/AungPyaeSoneUCS) |
+| LinkedIn | [AungPyaeSoneUCS](https://www.linkedin.com/in/AungPyaeSoneUCS) |
 
-## <img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Objects/Gear.png" width="30" /> Technology Arsenal
+<img src="./assets/section-divider.svg" width="100%" alt="" />
+
+## <img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Objects/Gear.png" width="30" alt="" /> Technology Arsenal
+
+**Languages**
 
 <div align="center">
 
@@ -57,33 +88,66 @@ const developer = {
 ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=1F2937)
 ![Java](https://img.shields.io/badge/Java-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)
 ![PHP](https://img.shields.io/badge/PHP-777BB4?style=for-the-badge&logo=php&logoColor=white)
+
+</div>
+
+**Frontend &amp; Mobile**
+
+<div align="center">
+
 ![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
 ![Next.js](https://img.shields.io/badge/Next.js-000000?style=for-the-badge&logo=nextdotjs&logoColor=white)
 ![React Native](https://img.shields.io/badge/React_Native-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=for-the-badge&logo=tailwindcss&logoColor=white)
+
+</div>
+
+**Backend &amp; Data**
+
+<div align="center">
+
 ![Node.js](https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)
 ![Laravel](https://img.shields.io/badge/Laravel-FF2D20?style=for-the-badge&logo=laravel&logoColor=white)
-![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=for-the-badge&logo=tailwindcss&logoColor=white)
 ![MongoDB](https://img.shields.io/badge/MongoDB-47A248?style=for-the-badge&logo=mongodb&logoColor=white)
 ![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=for-the-badge&logo=postgresql&logoColor=white)
+
+</div>
+
+**Infrastructure**
+
+<div align="center">
+
 ![AWS](https://img.shields.io/badge/AWS-232F3E?style=for-the-badge&logo=amazonwebservices&logoColor=FF9900)
 ![Ubuntu](https://img.shields.io/badge/Ubuntu-E95420?style=for-the-badge&logo=ubuntu&logoColor=white)
 ![Nginx](https://img.shields.io/badge/Nginx-009639?style=for-the-badge&logo=nginx&logoColor=white)
 
 </div>
 
-## <img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Objects/Rocket.png" width="30" /> Featured Projects
+<img src="./assets/section-divider.svg" width="100%" alt="" />
 
-| Project | Description | Live |
-| :--- | :--- | :---: |
-| **Burmese Programming** | Learning platform for Burmese-speaking developers | [Visit](https://burmeseprogramming.vercel.app/) |
-| **Myanmar Font** | Web utility for exploring and using Myanmar fonts | [Visit](https://myanmarfont.vercel.app/) |
-| **Alumni Network** | University alumni platform with community and networking features | [Visit](https://alumni.ucsh.edu.mm) |
-| **Nwe Nyein Hill Monastery** | Digital archive for media, history, and library resources | [Visit](https://nwenyein.vercel.app/) |
-| **Myanmar Unicode Fonts** | Utility for browsing, previewing, and working with Unicode fonts | [Visit](https://myanmarunicodefonts.vercel.app/) |
-| **TitanEdu Game** | Interactive educational browser game | [Visit](https://titanedu.vercel.app/game) |
+## <img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Objects/Rocket.png" width="30" alt="" /> Featured Projects
 
-## <img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Objects/Bar-Chart.png" width="30" /> GitHub Analytics
+Click any card to open the live project.
+
+<table align="center">
+  <tr>
+    <td align="center"><a href="https://burmeseprogramming.vercel.app/" aria-label="Burmese Programming live site"><img src="./assets/projects/burmese-programming.svg" alt="Burmese Programming — learning platform for Burmese developers" width="340" /></a></td>
+    <td align="center"><a href="https://myanmarfont.vercel.app/" aria-label="Myanmar Font live site"><img src="./assets/projects/myanmar-font.svg" alt="Myanmar Font — web utility for exploring Myanmar fonts" width="340" /></a></td>
+  </tr>
+  <tr>
+    <td align="center"><a href="https://alumni.ucsh.edu.mm" aria-label="Alumni Network live site"><img src="./assets/projects/alumni-network.svg" alt="Alumni Network — university alumni community platform" width="340" /></a></td>
+    <td align="center"><a href="https://nwenyein.vercel.app/" aria-label="Nwe Nyein Hill Monastery live site"><img src="./assets/projects/nwe-nyein.svg" alt="Nwe Nyein Hill Monastery — digital archive" width="340" /></a></td>
+  </tr>
+  <tr>
+    <td align="center"><a href="https://myanmarunicodefonts.vercel.app/" aria-label="Myanmar Unicode Fonts live site"><img src="./assets/projects/myanmar-unicode-fonts.svg" alt="Myanmar Unicode Fonts — Unicode font browser" width="340" /></a></td>
+    <td align="center"><a href="https://titanedu.vercel.app/game" aria-label="TitanEdu Game live site"><img src="./assets/projects/titanedu-game.svg" alt="TitanEdu Game — interactive educational browser game" width="340" /></a></td>
+  </tr>
+</table>
+
+<img src="./assets/section-divider.svg" width="100%" alt="" />
+
+## <img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Objects/Bar-Chart.png" width="30" alt="" /> GitHub Analytics
 
 <div align="center">
   <img height="180" src="https://github-readme-stats.vercel.app/api?username=AungPyaeSoneUCS&show_icons=true&theme=tokyonight&hide_border=true&include_all_commits=true&count_private=true&rank_icon=github" alt="GitHub statistics" />
@@ -94,6 +158,9 @@ const developer = {
   <img src="https://streak-stats.demolab.com?user=AungPyaeSoneUCS&theme=tokyonight&hide_border=true&date_format=M%20j%5B%2C%20Y%5D" alt="GitHub contribution streak" />
 </div>
 
+<details>
+<summary><b>📈 Show contribution activity &amp; animation</b></summary>
+
 <div align="center">
   <img src="https://github-readme-activity-graph.vercel.app/graph?username=AungPyaeSoneUCS&theme=tokyo-night&area=true&hide_border=true&custom_title=Aung%20Pyae%20Sone%27s%20Contribution%20Graph" alt="Contribution graph" width="100%" />
 </div>
@@ -103,6 +170,18 @@ const developer = {
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/AungPyaeSoneUCS/AungPyaeSoneUCS/output/github-contribution-grid-snake-dark.svg">
     <img src="https://raw.githubusercontent.com/AungPyaeSoneUCS/AungPyaeSoneUCS/output/github-contribution-grid-snake.svg" alt="Animated contribution snake" width="100%" />
   </picture>
+</div>
+
+</details>
+
+<img src="./assets/section-divider.svg" width="100%" alt="" />
+
+<div align="center">
+  <p><b>⭐ Found this profile useful? Give the repository a star.</b></p>
+  <a href="https://github.com/AungPyaeSoneUCS/AungPyaeSoneUCS/stargazers" aria-label="Star this repository">
+    <img src="https://img.shields.io/github/stars/AungPyaeSoneUCS/AungPyaeSoneUCS?style=for-the-badge&logo=github&logoColor=white&label=Star" alt="Star this repository" />
+  </a>
+  <p><sub>Designed with HTML, CSS, JavaScript &amp; animated SVG · <a href="./assets/index.html">View the interactive version</a></sub></p>
 </div>
 
 <img src="https://capsule-render.vercel.app/api?type=waving&height=120&section=footer&color=0:020617,45:1d4ed8,100:7c3aed" width="100%" alt="Footer" />
