@@ -15,7 +15,7 @@
 [![Email](https://img.shields.io/badge/Email-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:aungpyaesone.ucsm@gmail.com)
 [![Phone](https://img.shields.io/badge/09674000113-25D366?style=for-the-badge&logo=phonepe&logoColor=white)](tel:+959674000113)
 [![Viber](https://img.shields.io/badge/Viber-7360F2?style=for-the-badge&logo=viber&logoColor=white)](tel:+959674000113)
-[![Telegram](https://img.shields.io/badge/Telegram-26A5E4?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/+959674000113)
+[![Telegram](https://img.shields.io/badge/Telegram-26A5E4?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/AungPyaeSoneDev)
 
 </div>
 
@@ -71,7 +71,7 @@ const developer = {
 | :--- | :--- |
 | Phone | [09674000113](tel:+959674000113) |
 | Viber | [09674000113](tel:+959674000113) |
-| Telegram | [@AungPyaeSoneUCS](https://t.me/+959674000113) |
+| Telegram | [@AungPyaeSoneDev](https://t.me/AungPyaeSoneDev) |
 | Email | [aungpyaesone.ucsm@gmail.com](mailto:aungpyaesone.ucsm@gmail.com) |
 | GitHub | [AungPyaeSoneUCS](https://github.com/AungPyaeSoneUCS) |
 | LinkedIn | [AungPyaeSoneUCS](https://www.linkedin.com/in/AungPyaeSoneUCS) |
@@ -157,22 +157,6 @@ Click any card to open the live project.
 <div align="center">
   <img src="https://streak-stats.demolab.com?user=AungPyaeSoneUCS&theme=tokyonight&hide_border=true&date_format=M%20j%5B%2C%20Y%5D" alt="GitHub contribution streak" />
 </div>
-
-<details>
-<summary><b>📈 Show contribution activity &amp; animation</b></summary>
-
-<div align="center">
-  <img src="https://github-readme-activity-graph.vercel.app/graph?username=AungPyaeSoneUCS&theme=tokyo-night&area=true&hide_border=true&custom_title=Aung%20Pyae%20Sone%27s%20Contribution%20Graph" alt="Contribution graph" width="100%" />
-</div>
-
-<div align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/AungPyaeSoneUCS/AungPyaeSoneUCS/output/github-contribution-grid-snake-dark.svg">
-    <img src="https://raw.githubusercontent.com/AungPyaeSoneUCS/AungPyaeSoneUCS/output/github-contribution-grid-snake.svg" alt="Animated contribution snake" width="100%" />
-  </picture>
-</div>
-
-</details>
 
 <img src="./assets/section-divider.svg" width="100%" alt="" />
 
