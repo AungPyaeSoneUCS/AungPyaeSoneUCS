@@ -1,9 +1,9 @@
 <div align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&height=220&section=header&text=Aung%20Pyae%20Sone&fontSize=48&fontAlignY=38&fontColor=ffffff&color=0:0f172a,50:1d4ed8,100:7c3aed&desc=Full-Stack%20Developer%20%7C%20Mobile%20Developer%20%7C%20Computer%20Science%20Student&descSize=17&descAlignY=58&animation=fadeIn" alt="Aung Pyae Sone" width="100%" />
+  <img src="https://capsule-render.vercel.app/api?type=waving&height=220&section=header&text=Aung%20Pyae%20Sone&fontSize=48&fontAlignY=38&fontColor=ffffff&color=0:0f172a,50:1d4ed8,100:7c3aed&desc=Full-Stack%20Developer%20%7C%20Mobile%20Developer%20%7C%20Computer%20Science%20Graduate&descSize=17&descAlignY=58&animation=fadeIn" alt="Aung Pyae Sone" width="100%" />
 </div>
 
 <div align="center">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&pause=1200&color=60A5FA&center=true&vCenter=true&width=720&lines=Full-Stack+Web+Developer;Cross-Platform+Mobile+Developer;Next.js+%7C+React+%7C+Laravel+%7C+Node.js;Computer+Science+Student+at+UCSH;AWS+%7C+Ubuntu+%7C+Self-Hosted+Deployments" alt="Typing introduction" />
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&pause=1200&color=60A5FA&center=true&vCenter=true&width=720&lines=Full-Stack+Web+Developer;Cross-Platform+Mobile+Developer;Next.js+%7C+React+%7C+Laravel+%7C+Node.js;Computer+Science+Graduate;Master%27s+Student+at+UCSY;AWS+%7C+Ubuntu+%7C+Self-Hosted+Deployments" alt="Typing introduction" />
 </div>
 
 <div align="center">
@@ -11,16 +11,32 @@
 [![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/AungPyaeSoneUCS)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/AungPyaeSoneUCS)
 [![Email](https://img.shields.io/badge/Email-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:aungpyaesone.ucsm@gmail.com)
+[![Phone](https://img.shields.io/badge/Phone-09674000113-25D366?style=for-the-badge&logo=phonepe&logoColor=white)](tel:+959674000113)
 
 </div>
 
 ## About
 
-Full-stack developer and Computer Science student at the University of Computer Studies, Hinthada (UCSH). I design and build scalable web platforms and cross-platform mobile experiences with a focus on clean architecture, practical UX, and dependable deployment.
+Full-stack developer and Computer Science graduate with experience building scalable web platforms and cross-platform mobile applications. I am currently pursuing a master's degree at the University of Computer Studies, Yangon (UCSY).
 
 - **Building:** Modern web applications with Next.js, React, Node.js, and Laravel
 - **Expanding:** TypeScript, React Native, AWS, and Linux infrastructure
 - **Interests:** Cloud architecture, self-hosted systems, developer tooling, and educational technology
+
+## Education
+
+| Institution | Study Period |
+| :--- | :--- |
+| **University of Computer Studies, Banmaw** | First Year to Third Year |
+| **University of Computer Studies, Hinthada** | Fourth Year to Final Year |
+| **University of Computer Studies, Yangon** | Master's Degree |
+
+## Contact
+
+- **Phone:** [09674000113](tel:+959674000113)
+- **Viber:** 09674000113
+- **Telegram:** 09674000113
+- **Email:** [aungpyaesone.ucsm@gmail.com](mailto:aungpyaesone.ucsm@gmail.com)
 
 ## Focus
 
