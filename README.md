@@ -3,6 +3,10 @@
 </div>
 
 <div align="center">
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&pause=1200&color=60A5FA&center=true&vCenter=true&width=720&lines=Full-Stack+Web+Developer;Cross-Platform+Mobile+Developer;Next.js+%7C+React+%7C+Laravel+%7C+Node.js;Computer+Science+Student+at+UCSH;AWS+%7C+Ubuntu+%7C+Self-Hosted+Deployments" alt="Typing introduction" />
+</div>
+
+<div align="center">
 
 [![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/AungPyaeSoneUCS)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/AungPyaeSoneUCS)
@@ -68,10 +72,6 @@ Full-stack developer and Computer Science student at the University of Computer 
 
 <div align="center">
   <img src="https://streak-stats.demolab.com?user=AungPyaeSoneUCS&theme=tokyonight&hide_border=true" alt="GitHub contribution streak" />
-</div>
-
-<div align="center">
-  <img src="https://github-readme-activity-graph.vercel.app/graph?username=AungPyaeSoneUCS&theme=tokyo-night&area=true&hide_border=true" alt="GitHub activity graph" width="100%" />
 </div>
 
 ---
