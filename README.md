@@ -1,12 +1,9 @@
 <div align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://capsule-render.vercel.app/api?type=venom&height=260&section=header&text=Aung%20Pyae%20Sone&fontSize=54&fontColor=FFFFFF&color=0:020617,45:1d4ed8,100:7c3aed&stroke=60A5FA&strokeWidth=1&animation=fadeIn&desc=FULL-STACK%20DEVELOPER%20%7C%20MOBILE%20DEVELOPER&descSize=18&descAlignY=68&descAlign=50">
-    <img src="https://capsule-render.vercel.app/api?type=venom&height=260&section=header&text=Aung%20Pyae%20Sone&fontSize=54&fontColor=FFFFFF&color=0:020617,45:1d4ed8,100:7c3aed&stroke=60A5FA&strokeWidth=1&animation=fadeIn&desc=FULL-STACK%20DEVELOPER%20%7C%20MOBILE%20DEVELOPER&descSize=18&descAlignY=68&descAlign=50" alt="Aung Pyae Sone" width="100%" />
-  </picture>
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=700&size=42&duration=2500&pause=1000&color=60A5FA&center=true&vCenter=true&repeat=true&width=820&height=90&lines=Aung+Pyae+Sone" alt="Aung Pyae Sone" />
 </div>
 
 <div align="center">
-  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=700&size=23&duration=2600&pause=900&color=60A5FA&center=true&vCenter=true&repeat=true&width=760&height=62&lines=Building+modern+digital+experiences;Next.js+%7C+React+%7C+React+Native;Laravel+%7C+Node.js+%7C+TypeScript;AWS+%7C+Ubuntu+%7C+Nginx;Master%27s+Student+at+UCSY" alt="Typing introduction" />
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=20&duration=2800&pause=1000&color=F8FAFC&center=true&vCenter=true&repeat=true&width=820&height=55&lines=Full-Stack+Web+%26+Mobile+Developer;Next.js+%7C+React+%7C+React+Native;Laravel+%7C+Node.js+%7C+TypeScript;AWS+%7C+Ubuntu+%7C+Nginx;Master%27s+Student+at+UCSY" alt="Professional introduction" />
 </div>
 
 <div align="center">
