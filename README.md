@@ -125,7 +125,7 @@ const developer = {
 
 <img src="./assets/section-divider.svg" width="100%" alt="" />
 
-## <img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Objects/Bar-Chart.png" width="30" alt="" /> GitHub Analytics
+## <img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Objects/Bar%20Chart.png" width="30" alt="" /> GitHub Analytics
 
 <div align="center">
   <img height="190" src="https://github-profile-summary-cards.vercel.app/api/cards/stats?username=AungPyaeSoneUCS&theme=tokyonight" alt="GitHub statistics" />
@@ -158,7 +158,7 @@ const developer = {
 
 <img src="./assets/section-divider.svg" width="100%" alt="" />
 
-## <img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Objects/Graduation-Cap.png" width="30" alt="" /> Education
+## <img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Objects/Graduation%20Cap.png" width="30" alt="" /> Education
 
 | Institution | Period |
 | :--- | :--- |
@@ -168,7 +168,7 @@ const developer = {
 
 <img src="./assets/section-divider.svg" width="100%" alt="" />
 
-## <img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Objects/Rocket.png" width="30" alt="" /> Featured Projects
+## <img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Travel%20and%20places/Rocket.png" width="30" alt="" /> Featured Projects
 
 Click any card to open the live project.
 
@@ -191,7 +191,7 @@ Click any card to open the live project.
 
 <img src="./assets/section-divider.svg" width="100%" alt="" />
 
-## <img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Objects/Incoming-Envelope.png" width="30" alt="" /> Contact
+## <img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Objects/Incoming%20Envelope.png" width="30" alt="" /> Contact
 
 | Channel | Information |
 | :--- | :--- |

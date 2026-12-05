@@ -1,7 +1,7 @@
 <a id="top"></a>
 
 <div align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:020617,50:1d4ed8,100:7c3aed&height=220&section=header&text=Myanmar%20Open%20Source&fontSize=48&fontColor=ffffff&desc=Curated%20repos%2C%20tools%20%26%20resources%20for%20Myanmar&descSize=18&descAlignY=66&animation=fadeIn" width="100%" alt="Myanmar Open Source — curated repositories, tools and resources" />
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:020617,50:1d4ed8,100:7c3aed&height=220&section=header&text=Myanmar%20Open%20Source&fontSize=48&fontColor=ffffff&desc=Curated%20repos%2C%20tools%20and%20resources%20for%20Myanmar&descSize=18&descAlignY=66&animation=fadeIn" width="100%" alt="Myanmar Open Source — curated repositories, tools and resources" />
 </div>
 
 <div align="center">
