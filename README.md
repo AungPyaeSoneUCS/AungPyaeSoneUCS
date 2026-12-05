@@ -30,6 +30,8 @@
 
 <div align="center">
   <img src="https://komarev.com/ghpvc/?username=AungPyaeSoneUCS&style=for-the-badge&color=2563eb&label=PROFILE+VIEWS" alt="Profile views" />
+  <img src="https://img.shields.io/github/followers/AungPyaeSoneUCS?style=for-the-badge&logo=github&logoColor=white&color=1d4ed8&label=FOLLOWERS" alt="GitHub followers" />
+  <img src="https://img.shields.io/badge/FOCUS-FULL--STACK%20%26%20CLOUD-7c3aed?style=for-the-badge" alt="Focus: full-stack and cloud" />
 </div>
 
 <img src="./assets/section-divider.svg" width="100%" alt="" />
@@ -46,47 +48,42 @@ Computer Science graduate and full-stack developer creating dependable, scalable
   </tr>
 </table>
 
-```text
+```ts
 const developer = {
   name: "Aung Pyae Sone",
+  handle: "AungPyaeSoneUCS",
+  role: "Full-Stack Web & Mobile Developer",
+  languages: ["Java", "C#", "Python", "HTML", "CSS", "JavaScript", "TypeScript", "PHP"],
   focus: ["Full-Stack Web", "Mobile", "Cloud & DevOps"],
   current: "Master's Student at UCSY",
   goal: "Build useful technology that creates real impact",
-};
+  contact: {
+    phone: "09674000113",
+    email: "aungpyaesone.ucsm@gmail.com",
+    github: "https://github.com/AungPyaeSoneUCS",
+  },
+} as const;
 ```
-
-<img src="./assets/section-divider.svg" width="100%" alt="" />
-
-## <img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Objects/Graduation-Cap.png" width="30" alt="" /> Education
-
-| Institution | Period |
-| :--- | :--- |
-| **University of Computer Studies, Yangon** | Master's Degree · in progress |
-| **University of Computer Studies, Hinthada** | Fourth Year – Final Year |
-| **University of Computer Studies, Banmaw** | First Year – Third Year |
-
-## <img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Objects/Incoming-Envelope.png" width="30" alt="" /> Contact
-
-| Channel | Information |
-| :--- | :--- |
-| Phone | [09674000113](tel:+959674000113) |
-| Viber | [09674000113](tel:+959674000113) |
-| Telegram | [@AungPyaeSoneDev](https://t.me/AungPyaeSoneDev) |
-| Email | [aungpyaesone.ucsm@gmail.com](mailto:aungpyaesone.ucsm@gmail.com) |
-| GitHub | [AungPyaeSoneUCS](https://github.com/AungPyaeSoneUCS) |
-| LinkedIn | [AungPyaeSoneUCS](https://www.linkedin.com/in/AungPyaeSoneUCS) |
 
 <img src="./assets/section-divider.svg" width="100%" alt="" />
 
 ## <img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Objects/Gear.png" width="30" alt="" /> Technology Arsenal
 
+<div align="center">
+  <img src="https://skillicons.dev/icons?i=java,cs,python,html,css,js,ts,php,react,nextjs,nodejs,laravel,tailwind,mongodb,mysql,postgres,aws,ubuntu,nginx,git&theme=dark&perline=10" alt="Java, C#, Python, HTML, CSS, JavaScript, TypeScript, PHP, React, Next.js, Node.js, Laravel, Tailwind CSS, MongoDB, MySQL, PostgreSQL, AWS, Ubuntu, Nginx and Git" />
+</div>
+
 **Languages**
 
 <div align="center">
 
-![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=1F2937)
 ![Java](https://img.shields.io/badge/Java-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)
+![C#](https://img.shields.io/badge/C%23-512BD4?style=for-the-badge&logo=dotnet&logoColor=white)
+![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
+![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=1F2937)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
 ![PHP](https://img.shields.io/badge/PHP-777BB4?style=for-the-badge&logo=php&logoColor=white)
 
 </div>
@@ -114,15 +111,62 @@ const developer = {
 
 </div>
 
-**Infrastructure**
+**Infrastructure &amp; Tools**
 
 <div align="center">
 
 ![AWS](https://img.shields.io/badge/AWS-232F3E?style=for-the-badge&logo=amazonwebservices&logoColor=FF9900)
 ![Ubuntu](https://img.shields.io/badge/Ubuntu-E95420?style=for-the-badge&logo=ubuntu&logoColor=white)
 ![Nginx](https://img.shields.io/badge/Nginx-009639?style=for-the-badge&logo=nginx&logoColor=white)
+![Git](https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white)
+![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)
 
 </div>
+
+<img src="./assets/section-divider.svg" width="100%" alt="" />
+
+## <img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Objects/Bar-Chart.png" width="30" alt="" /> GitHub Analytics
+
+<div align="center">
+  <img height="180" src="https://github-readme-stats.vercel.app/api?username=AungPyaeSoneUCS&show_icons=true&theme=tokyonight&hide_border=true&include_all_commits=true&count_private=true&rank_icon=github" alt="GitHub statistics" />
+  <img height="180" src="https://github-readme-stats.vercel.app/api/top-langs/?username=AungPyaeSoneUCS&layout=compact&theme=tokyonight&hide_border=true&langs_count=10" alt="Top programming languages" />
+</div>
+
+<div align="center">
+  <img src="https://streak-stats.demolab.com?user=AungPyaeSoneUCS&theme=tokyonight&hide_border=true&date_format=M%20j%5B%2C%20Y%5D" alt="GitHub contribution streak" />
+</div>
+
+<div align="center">
+  <img src="https://github-profile-trophy.vercel.app/?username=AungPyaeSoneUCS&theme=tokyonight&no-frame=true&no-bg=true&column=7&margin-w=8&margin-h=8" alt="GitHub profile trophies" />
+</div>
+
+<div align="center">
+  <img src="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=AungPyaeSoneUCS&theme=tokyonight" alt="GitHub profile summary" />
+</div>
+
+<div align="center">
+  <img width="100%" src="https://github-readme-activity-graph.vercel.app/graph?username=AungPyaeSoneUCS&theme=tokyo-night&hide_border=true&area=true&custom_title=Contribution%20Activity" alt="GitHub contribution activity graph" />
+</div>
+
+### 🐍 Contribution Snake
+
+<div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/AungPyaeSoneUCS/AungPyaeSoneUCS/output/github-snake-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/AungPyaeSoneUCS/AungPyaeSoneUCS/output/github-snake.svg" />
+    <img width="100%" src="https://raw.githubusercontent.com/AungPyaeSoneUCS/AungPyaeSoneUCS/output/github-snake-dark.svg" alt="GitHub contribution snake animation" />
+  </picture>
+</div>
+
+<img src="./assets/section-divider.svg" width="100%" alt="" />
+
+## <img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Objects/Graduation-Cap.png" width="30" alt="" /> Education
+
+| Institution | Period |
+| :--- | :--- |
+| **University of Computer Studies, Yangon** | Master's Degree · in progress |
+| **University of Computer Studies, Hinthada** | Fourth Year – Final Year |
+| **University of Computer Studies, Banmaw** | First Year – Third Year |
 
 <img src="./assets/section-divider.svg" width="100%" alt="" />
 
@@ -147,18 +191,22 @@ Click any card to open the live project.
 
 <img src="./assets/section-divider.svg" width="100%" alt="" />
 
-## <img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Objects/Bar-Chart.png" width="30" alt="" /> GitHub Analytics
+## <img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Objects/Incoming-Envelope.png" width="30" alt="" /> Contact
 
-<div align="center">
-  <img height="180" src="https://github-readme-stats.vercel.app/api?username=AungPyaeSoneUCS&show_icons=true&theme=tokyonight&hide_border=true&include_all_commits=true&count_private=true&rank_icon=github" alt="GitHub statistics" />
-  <img height="180" src="https://github-readme-stats.vercel.app/api/top-langs/?username=AungPyaeSoneUCS&layout=compact&theme=tokyonight&hide_border=true&langs_count=8" alt="Top programming languages" />
-</div>
-
-<div align="center">
-  <img src="https://streak-stats.demolab.com?user=AungPyaeSoneUCS&theme=tokyonight&hide_border=true&date_format=M%20j%5B%2C%20Y%5D" alt="GitHub contribution streak" />
-</div>
+| Channel | Information |
+| :--- | :--- |
+| Phone | [09674000113](tel:+959674000113) |
+| Viber | [09674000113](tel:+959674000113) |
+| Telegram | [@AungPyaeSoneDev](https://t.me/AungPyaeSoneDev) |
+| Email | [aungpyaesone.ucsm@gmail.com](mailto:aungpyaesone.ucsm@gmail.com) |
+| GitHub | [AungPyaeSoneUCS](https://github.com/AungPyaeSoneUCS) |
+| LinkedIn | [AungPyaeSoneUCS](https://www.linkedin.com/in/AungPyaeSoneUCS) |
 
 <img src="./assets/section-divider.svg" width="100%" alt="" />
+
+<div align="center">
+  <img src="https://quotes-github-readme.vercel.app/api?type=horizontal&theme=tokyonight" alt="Random developer quote" />
+</div>
 
 <div align="center">
   <p><b>⭐ Found this profile useful? Give the repository a star.</b></p>
