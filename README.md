@@ -172,6 +172,8 @@ const developer = {
 
 Click any card to open the live project.
 
+> 📚 Also explore the curated **[Myanmar Open Source](MYANMAR.md)** collection — 100+ repositories for Unicode, fonts, NLP, datasets, developer tools and community projects.
+
 <table align="center">
   <tr>
     <td align="center"><a href="https://burmeseprogramming.vercel.app/" aria-label="Burmese Programming live site"><img src="./assets/projects/burmese-programming.svg" alt="Burmese Programming — learning platform for Burmese developers" width="340" /></a></td>
