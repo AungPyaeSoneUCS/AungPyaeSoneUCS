@@ -128,8 +128,8 @@ const developer = {
 ## <img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Objects/Bar-Chart.png" width="30" alt="" /> GitHub Analytics
 
 <div align="center">
-  <img height="180" src="https://github-readme-stats.vercel.app/api?username=AungPyaeSoneUCS&show_icons=true&theme=tokyonight&hide_border=true&include_all_commits=true&count_private=true&rank_icon=github" alt="GitHub statistics" />
-  <img height="180" src="https://github-readme-stats.vercel.app/api/top-langs/?username=AungPyaeSoneUCS&layout=compact&theme=tokyonight&hide_border=true&langs_count=10" alt="Top programming languages" />
+  <img height="190" src="https://github-profile-summary-cards.vercel.app/api/cards/stats?username=AungPyaeSoneUCS&theme=tokyonight" alt="GitHub statistics" />
+  <img height="190" src="https://github-profile-summary-cards.vercel.app/api/cards/repos-per-language?username=AungPyaeSoneUCS&theme=tokyonight" alt="Repository languages" />
 </div>
 
 <div align="center">
@@ -137,25 +137,23 @@ const developer = {
 </div>
 
 <div align="center">
-  <img src="https://github-profile-trophy.vercel.app/?username=AungPyaeSoneUCS&theme=tokyonight&no-frame=true&no-bg=true&column=7&margin-w=8&margin-h=8" alt="GitHub profile trophies" />
-</div>
-
-<div align="center">
   <img src="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=AungPyaeSoneUCS&theme=tokyonight" alt="GitHub profile summary" />
 </div>
 
 <div align="center">
-  <img width="100%" src="https://github-readme-activity-graph.vercel.app/graph?username=AungPyaeSoneUCS&theme=tokyo-night&hide_border=true&area=true&custom_title=Contribution%20Activity" alt="GitHub contribution activity graph" />
+  <img height="190" src="https://github-profile-summary-cards.vercel.app/api/cards/most-commit-language?username=AungPyaeSoneUCS&theme=tokyonight" alt="Most used commit languages" />
+  <img height="190" src="https://github-profile-summary-cards.vercel.app/api/cards/productive-time?username=AungPyaeSoneUCS&theme=tokyonight&utcOffset=6.5" alt="Most productive time" />
 </div>
 
 ### 🐍 Contribution Snake
 
 <div align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/AungPyaeSoneUCS/AungPyaeSoneUCS/output/github-snake-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/AungPyaeSoneUCS/AungPyaeSoneUCS/output/github-snake.svg" />
-    <img width="100%" src="https://raw.githubusercontent.com/AungPyaeSoneUCS/AungPyaeSoneUCS/output/github-snake-dark.svg" alt="GitHub contribution snake animation" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/AungPyaeSoneUCS/AungPyaeSoneUCS/refs/heads/output/github-snake-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/AungPyaeSoneUCS/AungPyaeSoneUCS/refs/heads/output/github-snake.svg" />
+    <img width="100%" src="https://raw.githubusercontent.com/AungPyaeSoneUCS/AungPyaeSoneUCS/refs/heads/output/github-snake-dark.svg" alt="GitHub contribution snake animation" />
   </picture>
+  <sub>Automatically regenerated every 12 hours by GitHub Actions.</sub>
 </div>
 
 <img src="./assets/section-divider.svg" width="100%" alt="" />
