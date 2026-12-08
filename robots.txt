@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+
+# Portfolio of Aung Pyae Sone — static single-page site.
+# Contact: aungpyaesone.ucsm@gmail.com
+
+Sitemap: https://AungPyaeSoneUCS.github.io/AungPyaeSoneUCS/sitemap.xml

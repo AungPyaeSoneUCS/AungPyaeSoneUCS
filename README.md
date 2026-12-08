@@ -20,8 +20,8 @@
 </div>
 
 <div align="center">
-  <a href="https://htmlpreview.github.io/?https://github.com/AungPyaeSoneUCS/AungPyaeSoneUCS/blob/main/assets/index.html" aria-label="Open the interactive profile">
-    <img src="https://img.shields.io/badge/OPEN-Interactive%20Profile-2563eb?style=for-the-badge" alt="Open interactive profile" />
+  <a href="https://AungPyaeSoneUCS.github.io/AungPyaeSoneUCS/" aria-label="Open the live interactive portfolio">
+    <img src="https://img.shields.io/badge/LIVE-Interactive%20Portfolio-2563eb?style=for-the-badge" alt="Open the live interactive portfolio" />
   </a>
   <a href="./assets/index.html" aria-label="View the HTML source">
     <img src="https://img.shields.io/badge/SOURCE-HTML%20%2B%20CSS%20%2B%20JS-7c3aed?style=for-the-badge" alt="View HTML, CSS and JavaScript source" />

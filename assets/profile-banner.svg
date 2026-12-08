@@ -1,6 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="260" viewBox="0 0 1200 260" role="img" aria-labelledby="title description">
   <title id="title">Aung Pyae Sone</title>
-  <desc id="description">Animated gradient banner for a full-stack web and mobile developer</desc>
+  <desc id="description">Animated gradient developer banner with orbiting accents and a collaboration status pill</desc>
+  <style>
+    .pulse { animation: pulse 2.2s ease-in-out infinite; }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: .3; } }
+  </style>
 
   <defs>
     <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
@@ -16,44 +20,84 @@
     </linearGradient>
 
     <radialGradient id="glow" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.18"/>
+      <stop offset="0%" stop-color="#ffffff" stop-opacity=".2"/>
       <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
     </radialGradient>
 
+    <linearGradient id="shimmer" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#ffffff" stop-opacity=".2"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#ffffff" stroke-opacity=".07" stroke-width="1"/>
+    </pattern>
+
     <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
-      <feDropShadow dx="0" dy="5" stdDeviation="7" flood-color="#020617" flood-opacity="0.55"/>
+      <feDropShadow dx="0" dy="5" stdDeviation="7" flood-color="#020617" flood-opacity=".6"/>
     </filter>
+
+    <clipPath id="rounded"><rect width="1200" height="260" rx="24"/></clipPath>
   </defs>
 
-  <rect width="1200" height="260" rx="24" fill="url(#background)"/>
-  <ellipse cx="850" cy="70" rx="360" ry="230" fill="url(#glow)">
-    <animate attributeName="cx" values="850;700;950;850" dur="14s" repeatCount="indefinite"/>
-  </ellipse>
+  <g clip-path="url(#rounded)">
+    <rect width="1200" height="260" fill="url(#background)"/>
+    <rect width="1200" height="260" fill="url(#grid)"/>
 
-  <g fill="#ffffff" fill-opacity="0.78">
-    <circle cx="85" cy="-20" r="5"><animateTransform attributeName="transform" type="translate" values="0 0;18 300" dur="7s" repeatCount="indefinite"/></circle>
-    <circle cx="175" cy="-35" r="3"><animateTransform attributeName="transform" type="translate" values="0 0;-10 320" dur="9s" repeatCount="indefinite"/></circle>
-    <circle cx="270" cy="-10" r="6"><animateTransform attributeName="transform" type="translate" values="0 0;22 290" dur="8s" repeatCount="indefinite"/></circle>
-    <circle cx="360" cy="-45" r="4"><animateTransform attributeName="transform" type="translate" values="0 0;-18 330" dur="10s" repeatCount="indefinite"/></circle>
-    <circle cx="465" cy="-25" r="3"><animateTransform attributeName="transform" type="translate" values="0 0;12 300" dur="6.5s" repeatCount="indefinite"/></circle>
-    <circle cx="580" cy="-55" r="5"><animateTransform attributeName="transform" type="translate" values="0 0;-15 340" dur="11s" repeatCount="indefinite"/></circle>
-    <circle cx="690" cy="-15" r="4"><animateTransform attributeName="transform" type="translate" values="0 0;20 300" dur="8.5s" repeatCount="indefinite"/></circle>
-    <circle cx="800" cy="-40" r="6"><animateTransform attributeName="transform" type="translate" values="0 0;-20 330" dur="10.5s" repeatCount="indefinite"/></circle>
-    <circle cx="915" cy="-20" r="3"><animateTransform attributeName="transform" type="translate" values="0 0;16 300" dur="7.5s" repeatCount="indefinite"/></circle>
-    <circle cx="1020" cy="-50" r="5"><animateTransform attributeName="transform" type="translate" values="0 0;-12 330" dur="9.5s" repeatCount="indefinite"/></circle>
-    <circle cx="1120" cy="-30" r="4"><animateTransform attributeName="transform" type="translate" values="0 0;15 310" dur="8s" repeatCount="indefinite"/></circle>
-  </g>
+    <ellipse cx="850" cy="70" rx="360" ry="230" fill="url(#glow)">
+      <animate attributeName="cx" values="850;700;950;850" dur="14s" repeatCount="indefinite"/>
+    </ellipse>
 
-  <g text-anchor="middle" filter="url(#shadow)">
-    <text x="600" y="115" fill="#ffffff" font-family="Fira Code, JetBrains Mono, monospace" font-size="58" font-weight="700">
-      Aung Pyae Sone
-    </text>
-    <rect x="390" y="137" width="420" height="3" rx="1.5" fill="#93c5fd">
-      <animate attributeName="width" values="420;300;420" dur="4s" repeatCount="indefinite"/>
-      <animate attributeName="x" values="390;450;390" dur="4s" repeatCount="indefinite"/>
+    <g fill="none" stroke="#bfdbfe" stroke-opacity=".22">
+      <ellipse cx="600" cy="130" rx="350" ry="112">
+        <animateTransform attributeName="transform" type="rotate" from="0 600 130" to="360 600 130" dur="28s" repeatCount="indefinite"/>
+      </ellipse>
+      <ellipse cx="600" cy="130" rx="455" ry="150" stroke-dasharray="6 12">
+        <animateTransform attributeName="transform" type="rotate" from="360 600 130" to="0 600 130" dur="38s" repeatCount="indefinite"/>
+      </ellipse>
+    </g>
+
+    <g fill="#ffffff" fill-opacity=".78">
+      <circle cx="85" cy="-20" r="5"><animateTransform attributeName="transform" type="translate" values="0 0;18 300" dur="7s" repeatCount="indefinite"/></circle>
+      <circle cx="175" cy="-35" r="3"><animateTransform attributeName="transform" type="translate" values="0 0;-10 320" dur="9s" repeatCount="indefinite"/></circle>
+      <circle cx="270" cy="-10" r="6"><animateTransform attributeName="transform" type="translate" values="0 0;22 290" dur="8s" repeatCount="indefinite"/></circle>
+      <circle cx="360" cy="-45" r="4"><animateTransform attributeName="transform" type="translate" values="0 0;-18 330" dur="10s" repeatCount="indefinite"/></circle>
+      <circle cx="465" cy="-25" r="3"><animateTransform attributeName="transform" type="translate" values="0 0;12 300" dur="6.5s" repeatCount="indefinite"/></circle>
+      <circle cx="580" cy="-55" r="5"><animateTransform attributeName="transform" type="translate" values="0 0;-15 340" dur="11s" repeatCount="indefinite"/></circle>
+      <circle cx="690" cy="-15" r="4"><animateTransform attributeName="transform" type="translate" values="0 0;20 300" dur="8.5s" repeatCount="indefinite"/></circle>
+      <circle cx="800" cy="-40" r="6"><animateTransform attributeName="transform" type="translate" values="0 0;-20 330" dur="10.5s" repeatCount="indefinite"/></circle>
+      <circle cx="915" cy="-20" r="3"><animateTransform attributeName="transform" type="translate" values="0 0;16 310" dur="7.5s" repeatCount="indefinite"/></circle>
+      <circle cx="1020" cy="-50" r="5"><animateTransform attributeName="transform" type="translate" values="0 0;-12 340" dur="9.5s" repeatCount="indefinite"/></circle>
+      <circle cx="1120" cy="-30" r="4"><animateTransform attributeName="transform" type="translate" values="0 0;15 310" dur="8s" repeatCount="indefinite"/></circle>
+    </g>
+
+    <rect x="-320" y="0" width="260" height="260" fill="url(#shimmer)">
+      <animate attributeName="x" values="-320;1260" dur="8s" repeatCount="indefinite"/>
     </rect>
-    <text x="600" y="182" fill="#dbeafe" font-family="Fira Code, JetBrains Mono, monospace" font-size="21" font-weight="600">
-      FULL-STACK WEB &amp; MOBILE DEVELOPER
-    </text>
+
+    <g text-anchor="middle" filter="url(#shadow)">
+      <text x="600" y="112" fill="#ffffff" font-family="Fira Code, JetBrains Mono, monospace" font-size="56" font-weight="700">
+        Aung Pyae Sone
+      </text>
+      <rect x="390" y="134" width="420" height="3" rx="1.5" fill="#93c5fd">
+        <animate attributeName="width" values="420;300;420" dur="4s" repeatCount="indefinite"/>
+        <animate attributeName="x" values="390;450;390" dur="4s" repeatCount="indefinite"/>
+      </rect>
+      <text x="600" y="174" fill="#dbeafe" font-family="Fira Code, JetBrains Mono, monospace" font-size="20" font-weight="600">
+        FULL-STACK WEB &amp; MOBILE DEVELOPER
+      </text>
+    </g>
+
+    <g>
+      <rect x="505" y="198" width="190" height="28" rx="14" fill="#ffffff" fill-opacity=".12" stroke="#ffffff" stroke-opacity=".22"/>
+      <circle class="pulse" cx="525" cy="212" r="5" fill="#34d399"/>
+      <text x="610" y="216" text-anchor="middle" font-family="Fira Code, JetBrains Mono, monospace" font-size="11" font-weight="700" letter-spacing="1.2" fill="#ecfdf5">OPEN TO COLLABORATE</text>
+    </g>
+
+    <text x="42" y="232" font-family="Fira Code, JetBrains Mono, monospace" font-size="12" fill="#bfdbfe" opacity=".85">WEB · MOBILE · CLOUD</text>
+    <text x="1158" y="232" text-anchor="end" font-family="Fira Code, JetBrains Mono, monospace" font-size="12" fill="#bfdbfe" opacity=".85">YANGON, MM</text>
   </g>
+
+  <rect x="1" y="1" width="1198" height="258" rx="23" fill="none" stroke="#ffffff" stroke-opacity=".18"/>
 </svg>
