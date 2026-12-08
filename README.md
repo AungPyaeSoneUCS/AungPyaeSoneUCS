@@ -5,7 +5,7 @@
 </div>
 
 <div align="center">
-  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=700&size=22&duration=2600&pause=1000&color=60A5FA&center=true&vCenter=true&repeat=true&width=780&height=56&lines=Building+scalable+web+platforms;Crafting+cross-platform+mobile+apps;Exploring+cloud+%26+self-hosted+systems;Master%27s+student+at+UCSY" alt="Currently building scalable web platforms, mobile apps and cloud systems" />
+  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=700&size=22&duration=2600&pause=1000&color=60A5FA&center=true&vCenter=true&repeat=true&width=780&height=56&lines=Shipping+Myanmar+Unicode+typing+tools;Building+scalable+web+platforms;Crafting+cross-platform+mobile+apps;Exploring+cloud+%26+self-hosted+systems;Master%27s+student+at+UCSY" alt="Currently shipping Myanmar Unicode typing tools, web platforms, mobile apps and cloud systems" />
 </div>
 
 <div align="center">
@@ -23,7 +23,7 @@
   <a href="https://AungPyaeSoneUCS.github.io/AungPyaeSoneUCS/" aria-label="Open the live interactive portfolio">
     <img src="https://img.shields.io/badge/LIVE-Interactive%20Portfolio-2563eb?style=for-the-badge" alt="Open the live interactive portfolio" />
   </a>
-  <a href="./assets/index.html" aria-label="View the HTML source">
+  <a href="./index.html" aria-label="View the HTML source">
     <img src="https://img.shields.io/badge/SOURCE-HTML%20%2B%20CSS%20%2B%20JS-7c3aed?style=for-the-badge" alt="View HTML, CSS and JavaScript source" />
   </a>
 </div>
@@ -38,7 +38,7 @@
 
 ## <img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Objects/Laptop.png" width="30" alt="" /> About Me
 
-Computer Science graduate and full-stack developer creating dependable, scalable, and polished digital products. My work spans modern web platforms, cross-platform mobile applications, educational systems, and self-hosted infrastructure. I am currently pursuing a master's degree at the University of Computer Studies, Yangon (UCSY).
+Computer Science graduate and full-stack developer creating dependable, scalable, and polished digital products. My work spans modern web platforms, cross-platform mobile applications, educational systems, Myanmar Unicode typing tools, and self-hosted infrastructure. I am currently pursuing a master's degree at the University of Computer Studies, Yangon (UCSY).
 
 <table align="center" width="100%">
   <tr>
@@ -56,6 +56,7 @@ const developer = {
   languages: ["Java", "C#", "Python", "HTML", "CSS", "JavaScript", "TypeScript", "PHP"],
   focus: ["Full-Stack Web", "Mobile", "Cloud & DevOps"],
   current: "Master's Student at UCSY",
+  shipping: "Myanmar Unicode Typing — guided typing practice in the browser",
   goal: "Build useful technology that creates real impact",
   contact: {
     phone: "09674000113",
@@ -172,6 +173,16 @@ const developer = {
 
 Click any card to open the live project.
 
+<div align="center">
+  <a href="https://myanmartypings.vercel.app/" aria-label="Myanmar Unicode Typing live site">
+    <img src="./assets/projects/myanmar-typing.svg" alt="Myanmar Unicode Typing — guided Unicode typing trainer with lessons and statistics" width="600" />
+  </a>
+  <br />
+  <sub><b>New</b> · guided lessons, live key feedback, CPM &amp; accuracy tracking, and PWA install · <a href="https://github.com/AungPyaeSoneUCS/MyanmarTyping">Source</a></sub>
+</div>
+
+<br />
+
 > 📚 Also explore the curated **[Myanmar Open Source](MYANMAR.md)** collection — 100+ repositories for Unicode, fonts, NLP, datasets, developer tools and community projects.
 
 <table align="center">
@@ -213,7 +224,7 @@ Click any card to open the live project.
   <a href="https://github.com/AungPyaeSoneUCS/AungPyaeSoneUCS/stargazers" aria-label="Star this repository">
     <img src="https://img.shields.io/github/stars/AungPyaeSoneUCS/AungPyaeSoneUCS?style=for-the-badge&logo=github&logoColor=white&label=Star" alt="Star this repository" />
   </a>
-  <p><sub>Designed with HTML, CSS, JavaScript &amp; animated SVG · <a href="./assets/index.html">View the interactive version</a></sub></p>
+  <p><sub>Designed with HTML, CSS, JavaScript &amp; animated SVG · <a href="https://AungPyaeSoneUCS.github.io/AungPyaeSoneUCS/">View the interactive portfolio</a></sub></p>
 </div>
 
 <img src="https://capsule-render.vercel.app/api?type=waving&height=120&section=footer&color=0:020617,45:1d4ed8,100:7c3aed" width="100%" alt="Footer" />
