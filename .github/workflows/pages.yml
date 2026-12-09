@@ -30,6 +30,8 @@ jobs:
         run: |
           mkdir -p site
           cp index.html site/index.html
+          cp manifest.webmanifest site/manifest.webmanifest
+          cp sw.js site/sw.js
           cp robots.txt site/robots.txt
           cp sitemap.xml site/sitemap.xml
           cp -R assets site/assets

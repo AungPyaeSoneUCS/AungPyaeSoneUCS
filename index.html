@@ -32,13 +32,28 @@
 
   <link rel="canonical" href="https://AungPyaeSoneUCS.github.io/AungPyaeSoneUCS/">
 
+  <!-- PWA -->
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Aung Pyae Sone">
+
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='12'%20fill='%230f0f0f'/%3E%3Crect%20x='.5'%20y='.5'%20width='63'%20height='63'%20rx='11.5'%20fill='none'%20stroke='%232e2e2e'/%3E%3Ctext%20x='32'%20y='40'%20font-family='monospace'%20font-size='20'%20letter-spacing='1'%20fill='%233ecf8e'%20text-anchor='middle'%3EAPS%3C/text%3E%3C/svg%3E">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500&family=Source+Code+Pro:wght@400;500&family=Noto+Sans+Myanmar:wght@400;600&display=swap" rel="stylesheet">
 
-  <script>document.documentElement.classList.add('js');</script>
+  <script>
+    document.documentElement.classList.add('js');
+    window.addEventListener('beforeinstallprompt', (event) => {
+      event.preventDefault();
+      window.__installPrompt = event;
+      window.dispatchEvent(new Event('pwa-installable'));
+    });
+  </script>
 
   <style>
     /* ============================================================
@@ -2076,6 +2091,37 @@
     .to-top svg { width: 16px; height: 16px; }
 
     /* ============================================================
+       PWA INSTALL
+       ============================================================ */
+    .install-chip {
+      position: fixed;
+      right: 1.25rem;
+      bottom: 4.85rem;
+      z-index: 90;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      height: 38px;
+      padding-inline: 0.9rem;
+      border: 1px solid var(--border-standard);
+      border-radius: var(--radius-pill);
+      background: rgba(15, 15, 15, 0.94);
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+      color: var(--text-primary);
+      font-size: 0.75rem;
+      font-weight: 500;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(6px);
+      transition: opacity 0.2s var(--ease), transform 0.2s var(--ease), border-color 0.2s var(--ease), visibility 0.2s;
+    }
+    .install-chip[hidden] { display: none; }
+    .install-chip.is-visible { opacity: 1; visibility: visible; transform: none; }
+    .install-chip:hover { border-color: var(--brand-green); }
+    .install-chip svg { width: 14px; height: 14px; color: var(--brand-green); flex: none; }
+
+    /* ============================================================
        REVEAL (JS enhanced)
        ============================================================ */
     .js [data-reveal] { opacity: 0; }
@@ -3141,7 +3187,7 @@
           <button class="legal-link" type="button" data-open-dialog="privacy-dialog">Privacy Policy</button>
           <button class="legal-link" type="button" data-open-dialog="terms-dialog">Terms of Use</button>
         </div>
-        <span class="footer-build">Built with intent · no frameworks on the page</span>
+        <span class="footer-build">Built with intent · installable PWA · no frameworks</span>
       </div>
     </div>
   </footer>
@@ -3211,6 +3257,11 @@
 
   <button class="to-top" type="button" data-to-top aria-label="Back to top">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+  </button>
+
+  <button class="install-chip" type="button" data-install-pwa hidden aria-label="Install this portfolio as an app">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>
+    Install app
   </button>
 
   <div class="toast" role="status" aria-live="polite" data-toast></div>
@@ -3381,6 +3432,63 @@
           showToast(copied ? 'Email copied — ' + email : 'Copy failed. Email: ' + email);
         });
       });
+
+      /* ---------- PWA install ---------- */
+      const installChip = document.querySelector('[data-install-pwa]');
+      const standalone = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+
+      const hideInstallChip = () => {
+        if (!installChip) return;
+        installChip.classList.remove('is-visible');
+        installChip.hidden = true;
+      };
+
+      const showInstallChip = () => {
+        if (!installChip || standalone || !window.__installPrompt) return;
+        installChip.hidden = false;
+        window.requestAnimationFrame(() => installChip.classList.add('is-visible'));
+      };
+
+      if (installChip && !standalone) {
+        if (window.__installPrompt) showInstallChip();
+        window.addEventListener('pwa-installable', showInstallChip);
+
+        installChip.addEventListener('click', async () => {
+          const prompt = window.__installPrompt;
+          if (!prompt) {
+            hideInstallChip();
+            return;
+          }
+
+          prompt.prompt();
+          let choice = { outcome: 'dismissed' };
+          try {
+            choice = await prompt.userChoice;
+          } catch (error) {
+            /* the prompt is no longer available */
+          }
+
+          window.__installPrompt = null;
+          hideInstallChip();
+          if (choice.outcome === 'accepted') {
+            showToast('Installing — look for the new app icon.');
+          }
+        });
+
+        window.addEventListener('appinstalled', () => {
+          hideInstallChip();
+          showToast('Installed. Open it from your home screen or app list.');
+        });
+      }
+
+      /* ---------- service worker + offline shell ---------- */
+      if ('serviceWorker' in navigator && window.isSecureContext) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('sw.js', { scope: './' }).catch(() => {
+            /* registration is an enhancement */
+          });
+        });
+      }
 
       /* ---------- native dialogs ---------- */
       document.querySelectorAll('[data-open-dialog]').forEach((trigger) => {
