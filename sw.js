@@ -1,7 +1,7 @@
 /* Aung Pyae Sone — portfolio service worker.
    Network-first navigations, stale-while-revalidate assets, offline shell. */
 
-const VERSION = 'aps-portfolio-v1';
+const VERSION = 'aps-portfolio-v2';
 const PRECACHE = VERSION + '-precache';
 const RUNTIME = VERSION + '-runtime';
 

@@ -1294,7 +1294,7 @@
     .project:hover .project-cta svg { transform: translate(2px, -2px); }
 
     .project:not(.project--featured) .project-media {
-      height: 178px;
+      height: 200px;
       border-bottom: 1px solid var(--border-subtle);
       background: var(--bg-button);
     }
@@ -1505,7 +1505,7 @@
     .game-tile {
       display: grid;
       place-items: center;
-      aspect-ratio: 1;
+      height: 40px;
       border: 1px solid var(--border-subtle);
       border-radius: 4px;
       background: var(--bg-button);
@@ -1519,8 +1519,8 @@
 
     .font-specimen {
       font-family: 'Noto Sans Myanmar', var(--font-sans);
-      font-size: clamp(1.75rem, 4vw, 2.5rem);
-      line-height: 1.3;
+      font-size: clamp(1.5rem, 2.4vw, 1.9rem);
+      line-height: 1.2;
       letter-spacing: 0;
       color: var(--text-primary);
     }
@@ -1536,6 +1536,7 @@
       background: var(--bg-button);
       color: var(--text-secondary);
       font-size: 0.5rem;
+      line-height: 1.4;
     }
     .font-row .mono { color: var(--text-muted); font-size: 0.40625rem; }
     .font-row.is-active { border-color: var(--brand-green); }
@@ -1572,6 +1573,241 @@
       letter-spacing: 0.5px;
       text-transform: uppercase;
     }
+
+    /* ---------- institutional quick links ---------- */
+    .system-strip {
+      margin-bottom: 1.5rem;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-secondary);
+      background: var(--bg-button);
+      overflow: hidden;
+    }
+    .system-strip-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.7rem 0.9rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .system-strip-head .mono { color: var(--text-muted); font-size: 0.5625rem; letter-spacing: 1.2px; }
+    .system-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .system-chip {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      min-width: 0;
+      padding: 0.8rem 0.9rem;
+      color: var(--text-secondary);
+      transition: background-color 0.2s var(--ease), color 0.2s var(--ease);
+    }
+    .system-chip + .system-chip { border-left: 1px solid var(--border-subtle); }
+    .system-chip:hover { background: rgba(255, 255, 255, 0.022); color: var(--text-primary); }
+    .system-icon {
+      display: grid;
+      place-items: center;
+      width: 32px;
+      height: 32px;
+      flex: none;
+      border: 1px solid var(--border-standard);
+      border-radius: 4px;
+      background: var(--bg-primary);
+      color: var(--text-secondary);
+      transition: border-color 0.2s var(--ease), color 0.2s var(--ease);
+    }
+    .system-icon svg { width: 15px; height: 15px; }
+    .system-chip:hover .system-icon { border-color: var(--brand-green); color: var(--brand-green); }
+    .system-text { display: grid; gap: 0.12rem; min-width: 0; }
+    .system-name {
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .system-domain {
+      font-family: var(--font-mono);
+      font-size: 0.5rem;
+      letter-spacing: 0.2px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .system-chip > svg {
+      width: 12px;
+      height: 12px;
+      margin-left: auto;
+      flex: none;
+      color: var(--text-muted);
+      transition: transform 0.2s var(--ease), color 0.2s var(--ease);
+    }
+    .system-chip:hover > svg { color: var(--brand-green); transform: translate(2px, -2px); }
+
+    /* ---------- typing mock ---------- */
+    .typing-target { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.4rem; }
+    .typing-char {
+      font-family: 'Noto Sans Myanmar', var(--font-sans);
+      font-size: 1.05rem;
+      line-height: 1.25;
+      color: var(--text-muted);
+    }
+    .typing-char.is-done { color: var(--text-secondary); }
+    .typing-char.is-current {
+      padding-bottom: 1px;
+      border-bottom: 2px solid var(--brand-green);
+      color: var(--brand-green);
+    }
+    .typing-keys { display: grid; gap: 0.25rem; }
+    .typing-row { display: flex; gap: 0.25rem; }
+    .typing-key {
+      flex: 1;
+      height: 15px;
+      border: 1px solid var(--border-subtle);
+      border-radius: 2px;
+      background: var(--bg-button);
+    }
+    .typing-key.is-home { border-color: var(--border-standard); }
+    .typing-key.is-active { border-color: var(--brand-green); background: rgba(62, 207, 142, 0.08); }
+    .typing-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.35rem; }
+    .typing-stat {
+      padding: 0.3rem 0.4rem;
+      border: 1px solid var(--border-subtle);
+      border-radius: 3px;
+      background: var(--bg-button);
+    }
+    .typing-stat span {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.375rem;
+      letter-spacing: 0.7px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+    .typing-stat strong {
+      display: block;
+      margin-top: 0.1rem;
+      font-family: var(--font-mono);
+      font-size: 0.5625rem;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+    .typing-stat strong em { font-style: normal; color: var(--brand-green); }
+    .project--featured .mock-body { gap: 0.75rem; padding: 0.95rem; }
+
+    /* ---------- learning platform mock ---------- */
+    .learn-rows { display: grid; gap: 0.3rem; }
+    .learn-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 52px auto;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.34rem 0.45rem;
+      border: 1px solid var(--border-subtle);
+      border-radius: 3px;
+      background: var(--bg-button);
+      line-height: 1.4;
+    }
+    .learn-name {
+      min-width: 0;
+      color: var(--text-secondary);
+      font-size: 0.5rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .learn-track { height: 3px; border-radius: 2px; background: var(--border-subtle); overflow: hidden; }
+    .learn-track i { display: block; height: 100%; border-radius: inherit; background: var(--brand-green); }
+    .learn-pct { font-family: var(--font-mono); font-size: 0.40625rem; color: var(--text-muted); }
+
+    /* ---------- font utility mock ---------- */
+    .folder-row { display: flex; flex-wrap: wrap; gap: 0.25rem; }
+    .folder-chip {
+      padding: 0.12rem 0.42rem;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-pill);
+      font-family: var(--font-mono);
+      font-size: 0.40625rem;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+    .folder-chip.is-active { border-color: var(--brand-green); color: var(--text-primary); }
+    .font-compare { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.35rem; }
+    .font-pane {
+      padding: 0.45rem;
+      border: 1px solid var(--border-subtle);
+      border-radius: 3px;
+      background: var(--bg-button);
+    }
+    .font-pane .mono { display: block; font-size: 0.375rem; letter-spacing: 0.6px; color: var(--text-muted); }
+    .font-pane strong {
+      display: block;
+      margin-top: 0.2rem;
+      font-family: 'Noto Sans Myanmar', var(--font-sans);
+      font-size: 0.9375rem;
+      font-weight: 400;
+      line-height: 1.3;
+      color: var(--text-primary);
+    }
+    .font-pane.is-active { border-color: var(--brand-green); }
+
+    /* ---------- archive mock ---------- */
+    .book-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.4rem; }
+    .book {
+      position: relative;
+      display: grid;
+      place-items: center;
+      height: 58px;
+      border: 1px solid var(--border-subtle);
+      border-radius: 2px;
+      background: var(--bg-button);
+      overflow: hidden;
+    }
+    .book::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: var(--brand-green);
+      opacity: 0.45;
+    }
+    .book span {
+      font-family: 'Noto Sans Myanmar', var(--font-sans);
+      font-size: 0.5rem;
+      line-height: 1.3;
+      color: var(--text-secondary);
+      text-align: center;
+    }
+    .book:nth-child(2)::before { opacity: 0.24; }
+    .book:nth-child(3)::before { opacity: 0.32; }
+    .audio-row {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.35rem 0.45rem;
+      border: 1px solid var(--border-subtle);
+      border-radius: 3px;
+      background: var(--bg-button);
+    }
+    .audio-play {
+      display: grid;
+      place-items: center;
+      width: 16px;
+      height: 16px;
+      flex: none;
+      border: 1px solid var(--brand-green);
+      border-radius: 50%;
+      color: var(--brand-green);
+    }
+    .audio-play svg { width: 8px; height: 8px; }
+    .wave { display: flex; align-items: center; gap: 2px; flex: 1; height: 14px; }
+    .wave i { flex: 1; border-radius: 1px; background: var(--border-prominent); }
+    .wave i:nth-child(3n) { background: var(--brand-green); }
+    .audio-time { font-family: var(--font-mono); font-size: 0.375rem; color: var(--text-muted); }
 
     /* ============================================================
        STACK MATRIX
@@ -2194,7 +2430,8 @@
       .pillar--devops .mini-term { width: 100%; }
 
       .project-grid { grid-template-columns: minmax(0, 1fr); }
-      .project:not(.project--featured) .project-media { height: 190px; }
+      .system-list { grid-template-columns: minmax(0, 1fr); }
+      .system-chip + .system-chip { border-left: 0; border-top: 1px solid var(--border-subtle); }
 
       .role { grid-template-columns: minmax(0, 1fr); gap: 0.65rem; padding: 1.5rem 0; }
       .role-when { padding-top: 0; }
@@ -2592,7 +2829,7 @@
           </div>
           <div class="section-side">
             <span class="mono">Live in production</span>
-            <p>Five systems serving students, staff, alumni, and educators. Every link opens the real platform.</p>
+            <p>Six public platforms you can open right now, plus three institutional systems kept as quick links.</p>
           </div>
         </header>
 
@@ -2600,95 +2837,125 @@
           <div class="filter-bar" role="group" aria-label="Filter projects by category">
             <button class="filter-pill is-active" type="button" data-filter="all" aria-pressed="true">All projects</button>
             <button class="filter-pill" type="button" data-filter="web" aria-pressed="false">Web</button>
-            <button class="filter-pill" type="button" data-filter="mobile" aria-pressed="false">Mobile</button>
             <button class="filter-pill" type="button" data-filter="education" aria-pressed="false">Education</button>
             <button class="filter-pill" type="button" data-filter="utilities" aria-pressed="false">Utilities</button>
           </div>
-          <span class="filter-count mono" id="filter-status" role="status" aria-live="polite">Showing 5 projects</span>
+          <span class="filter-count mono" id="filter-status" role="status" aria-live="polite">Showing 6 projects</span>
+        </div>
+
+        <div class="system-strip" data-reveal aria-labelledby="system-strip-title">
+          <div class="system-strip-head">
+            <span class="mono" id="system-strip-title">Institutional systems</span>
+            <span class="mono">03 · production</span>
+          </div>
+          <div class="system-list">
+            <a class="system-chip" href="https://alumni.ucsh.edu.mm" target="_blank" rel="noopener noreferrer" aria-label="Open the UCSH Alumni Network (opens in a new tab)">
+              <span class="system-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              </span>
+              <span class="system-text">
+                <span class="system-name">Alumni Network</span>
+                <span class="system-domain">alumni.ucsh.edu.mm</span>
+              </span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg>
+            </a>
+            <a class="system-chip" href="https://leave.ucsh.edu.mm" target="_blank" rel="noopener noreferrer" aria-label="Open the Staff Leave Management System (opens in a new tab)">
+              <span class="system-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="m9 16 2 2 4-4"/></svg>
+              </span>
+              <span class="system-text">
+                <span class="system-name">Staff Leave</span>
+                <span class="system-domain">leave.ucsh.edu.mm</span>
+              </span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg>
+            </a>
+            <a class="system-chip" href="https://feedback.ucsh.edu.mm" target="_blank" rel="noopener noreferrer" aria-label="Open the Student Feedback Information System (opens in a new tab)">
+              <span class="system-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></svg>
+              </span>
+              <span class="system-text">
+                <span class="system-name">Student Feedback</span>
+                <span class="system-domain">feedback.ucsh.edu.mm</span>
+              </span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg>
+            </a>
+          </div>
         </div>
 
         <div class="project-grid">
-          <a class="project project--featured" href="https://alumni.ucsh.edu.mm" target="_blank" rel="noopener noreferrer" data-project data-categories="web mobile" data-reveal aria-label="Visit the UCSH Alumni Network live site (opens in a new tab)">
+          <a class="project project--featured" href="https://myanmartypings.vercel.app/" target="_blank" rel="noopener noreferrer" data-project data-categories="web education" data-reveal aria-label="Open Myanmar Unicode Typing (opens in a new tab)">
             <div class="project-copy">
               <div class="project-meta">
                 <span class="mono">/01 — Featured</span>
                 <span class="live-pill"><span class="status-dot"></span>Live</span>
               </div>
-              <h3>UCSH Alumni Network</h3>
-              <span class="project-domain">alumni.ucsh.edu.mm</span>
-              <p class="project-desc">An alumni platform connecting graduates across cohorts: verified profiles, directory search, news, and event coordination — with a React Native companion app for mobile access.</p>
+              <h3>Myanmar Unicode Typing</h3>
+              <span class="project-domain">myanmartypings.vercel.app</span>
+              <p class="project-desc">Guided Unicode typing lessons with live key feedback, CPM and accuracy tracking, and an installable PWA shell for practice without a connection.</p>
               <ul class="tag-row">
-                <li>Next.js</li><li>TypeScript</li><li>MongoDB</li><li>React Native</li><li>Expo</li>
+                <li>Next.js</li><li>TypeScript</li><li>PWA</li>
               </ul>
               <span class="project-cta">
-                Visit platform
+                Start typing
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg>
               </span>
             </div>
             <div class="project-media" aria-hidden="true">
-              <div class="mock mock--browser">
+              <div class="mock mock--typing">
                 <div class="mock-bar">
                   <span class="mock-dots"><i></i><i></i><i></i></span>
-                  <span class="mock-url">alumni.ucsh.edu.mm</span>
+                  <span class="mock-url">myanmartypings.vercel.app</span>
                   <span class="mock-status"><span class="status-dot"></span>live</span>
                 </div>
                 <div class="mock-body">
-                  <div class="mock-toolbar">
-                    <span class="mono">Alumni directory</span>
-                    <span class="mock-search"></span>
-                    <span class="mock-add"></span>
+                  <div class="mock-header"><span class="mono">Lesson 04 · Consonants</span><span class="mock-chip">Unicode</span></div>
+                  <div class="typing-target" lang="my">
+                    <span class="typing-char is-done">က</span>
+                    <span class="typing-char is-done">ခ</span>
+                    <span class="typing-char is-done">ဂ</span>
+                    <span class="typing-char is-current">ဃ</span>
+                    <span class="typing-char">င</span>
+                    <span class="typing-char">စ</span>
+                    <span class="typing-char">ဆ</span>
+                    <span class="typing-char">ဇ</span>
                   </div>
-                  <div class="mock-people">
-                    <div class="mock-person">
-                      <span class="mock-avatar">AK</span>
-                      <span class="bar w70"></span>
-                      <span class="bar is-soft w45"></span>
-                      <span class="mock-tag">2024</span>
+                  <div class="typing-keys">
+                    <div class="typing-row">
+                      <span class="typing-key"></span><span class="typing-key"></span><span class="typing-key"></span><span class="typing-key"></span><span class="typing-key"></span><span class="typing-key"></span><span class="typing-key"></span><span class="typing-key"></span><span class="typing-key"></span>
                     </div>
-                    <div class="mock-person">
-                      <span class="mock-avatar">SM</span>
-                      <span class="bar w60"></span>
-                      <span class="bar is-soft w40"></span>
-                      <span class="mock-tag">2021</span>
+                    <div class="typing-row">
+                      <span class="typing-key is-home"></span><span class="typing-key is-home"></span><span class="typing-key is-home"></span><span class="typing-key is-home"></span><span class="typing-key is-home"></span><span class="typing-key is-home"></span><span class="typing-key is-home"></span><span class="typing-key"></span><span class="typing-key"></span>
                     </div>
-                    <div class="mock-person">
-                      <span class="mock-avatar">PT</span>
-                      <span class="bar w80"></span>
-                      <span class="bar is-soft w50"></span>
-                      <span class="mock-tag">2019</span>
+                    <div class="typing-row">
+                      <span class="typing-key"></span><span class="typing-key"></span><span class="typing-key is-active"></span><span class="typing-key"></span><span class="typing-key"></span><span class="typing-key"></span><span class="typing-key"></span><span class="typing-key"></span><span class="typing-key"></span>
                     </div>
                   </div>
-                  <div class="mock-footer">
-                    <span class="bar is-soft w30"></span>
-                    <span class="bar is-soft w20"></span>
+                  <div class="typing-stats">
+                    <div class="typing-stat"><span>CPM</span><strong>168</strong></div>
+                    <div class="typing-stat"><span>Accuracy</span><strong><em>98%</em></strong></div>
+                    <div class="typing-stat"><span>Streak</span><strong>12</strong></div>
                   </div>
                 </div>
-              </div>
-              <div class="mock-phone">
-                <span class="mono">expo</span>
-                <span class="bar w70"></span>
-                <span class="bar is-soft w50"></span>
-                <span class="bar is-soft w60"></span>
-                <span class="mock-phone-dot"></span>
               </div>
             </div>
           </a>
 
-          <a class="project" href="https://leave.ucsh.edu.mm" target="_blank" rel="noopener noreferrer" data-project data-categories="web" data-reveal style="--delay:60ms" aria-label="Visit the Staff Leave Management System live site (opens in a new tab)">
+          <a class="project" href="https://burmeseprogramming.vercel.app/" target="_blank" rel="noopener noreferrer" data-project data-categories="web education" data-reveal style="--delay:60ms" aria-label="Open Burmese Programming (opens in a new tab)">
             <div class="project-media" aria-hidden="true">
               <div class="mock mock--mini">
                 <div class="mock-bar">
                   <span class="mock-dots"><i></i><i></i><i></i></span>
-                  <span class="mock-url">leave.ucsh.edu.mm</span>
+                  <span class="mock-url">burmeseprogramming.vercel.app</span>
                   <span class="mock-status"><span class="status-dot"></span>live</span>
                 </div>
                 <div class="mock-body">
-                  <div class="mock-header"><span class="mono">Leave requests</span><span class="mock-chip">Apr 2026</span></div>
-                  <div class="mock-table">
-                    <div class="mock-tr"><span class="mock-name">Annual · 3 days</span><span class="mock-cell">AKS</span><span class="mock-state"><span class="status-dot"></span>Approved</span></div>
-                    <div class="mock-tr"><span class="mock-name">Medical · 1 day</span><span class="mock-cell">SMM</span><span class="mock-state">Pending</span></div>
-                    <div class="mock-tr"><span class="mock-name">Casual · 2 days</span><span class="mock-cell">PTO</span><span class="mock-state"><span class="status-dot"></span>Approved</span></div>
+                  <div class="mock-header"><span class="mono">Learning path</span><span class="mock-chip">12 modules</span></div>
+                  <div class="learn-rows">
+                    <div class="learn-row"><span class="learn-name">TypeScript fundamentals</span><span class="learn-track"><i style="width:82%"></i></span><span class="learn-pct">82%</span></div>
+                    <div class="learn-row"><span class="learn-name">WebSocket patterns</span><span class="learn-track"><i style="width:64%"></i></span><span class="learn-pct">64%</span></div>
+                    <div class="learn-row"><span class="learn-name">Software architecture</span><span class="learn-track"><i style="width:41%"></i></span><span class="learn-pct">41%</span></div>
                   </div>
+                  <div class="game-foot"><span class="mono">Burmese-first curriculum</span><span class="mono">08 lessons</span></div>
                 </div>
               </div>
             </div>
@@ -2697,15 +2964,118 @@
                 <span class="mono">/02</span>
                 <span class="live-pill"><span class="status-dot"></span>Live</span>
               </div>
-              <h3>Staff Leave Management System</h3>
-              <span class="project-domain">leave.ucsh.edu.mm</span>
-              <p class="project-desc">Role-based leave requests, approvals, and balance tracking for academic and administrative staff. Built to replace paper forms and spreadsheet reconciliation.</p>
-              <ul class="tag-row"><li>Laravel</li><li>PHP</li><li>MySQL</li><li>RBAC</li></ul>
-              <span class="project-cta">Visit site <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+              <h3>Burmese Programming</h3>
+              <span class="project-domain">burmeseprogramming.vercel.app</span>
+              <p class="project-desc">A Burmese-language learning platform for developers: structured modules on TypeScript, WebSocket, Git, web performance, architecture, and databases.</p>
+              <ul class="tag-row"><li>Next.js</li><li>React</li><li>TypeScript</li></ul>
+              <span class="project-cta">Open platform <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
             </div>
           </a>
 
-          <a class="project" href="https://titanedu.vercel.app/game" target="_blank" rel="noopener noreferrer" data-project data-categories="education" data-reveal style="--delay:120ms" aria-label="Play Titan Edu Interactive Games (opens in a new tab)">
+          <a class="project" href="https://myanmarfont.vercel.app/" target="_blank" rel="noopener noreferrer" data-project data-categories="web utilities" data-reveal style="--delay:120ms" aria-label="Open Myanmar Font (opens in a new tab)">
+            <div class="project-media" aria-hidden="true">
+              <div class="mock mock--mini">
+                <div class="mock-bar">
+                  <span class="mock-dots"><i></i><i></i><i></i></span>
+                  <span class="mock-url">myanmarfont.vercel.app</span>
+                  <span class="mock-status"><span class="status-dot"></span>live</span>
+                </div>
+                <div class="mock-body">
+                  <div class="mock-header"><span class="mono">Font folders</span><span class="mock-chip">Preview · download</span></div>
+                  <div class="folder-row">
+                    <span class="folder-chip is-active">Unicode</span>
+                    <span class="folder-chip">Zawgyi</span>
+                    <span class="folder-chip">Display</span>
+                  </div>
+                  <div class="font-compare">
+                    <div class="font-pane"><span class="mono">Zawgyi</span><strong lang="my">ဗမာစာ</strong></div>
+                    <div class="font-pane is-active"><span class="mono">Unicode</span><strong lang="my">မြန်မာစာ</strong></div>
+                  </div>
+                  <div class="font-row"><span>Padauk · Regular</span><span class="mono">GET</span></div>
+                </div>
+              </div>
+            </div>
+            <div class="project-copy">
+              <div class="project-meta">
+                <span class="mono">/03</span>
+                <span class="live-pill"><span class="status-dot"></span>Live</span>
+              </div>
+              <h3>Myanmar Font</h3>
+              <span class="project-domain">myanmarfont.vercel.app</span>
+              <p class="project-desc">Preview, compare, and download Myanmar typefaces with live text and folder-group filters. Built for designers who switch between encodings often.</p>
+              <ul class="tag-row"><li>JavaScript</li><li>CSS</li><li>Web</li></ul>
+              <span class="project-cta">Browse fonts <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+            </div>
+          </a>
+
+          <a class="project" href="https://nwenyein.vercel.app/" target="_blank" rel="noopener noreferrer" data-project data-categories="web education" data-reveal style="--delay:60ms" aria-label="Open Nwe Nyein Hill Monastery archive (opens in a new tab)">
+            <div class="project-media" aria-hidden="true">
+              <div class="mock mock--mini">
+                <div class="mock-bar">
+                  <span class="mock-dots"><i></i><i></i><i></i></span>
+                  <span class="mock-url">nwenyein.vercel.app</span>
+                  <span class="mock-status"><span class="status-dot"></span>live</span>
+                </div>
+                <div class="mock-body">
+                  <div class="mock-header"><span class="mono">Dhamma archive</span><span class="mock-chip">Library</span></div>
+                  <div class="book-grid">
+                    <div class="book"><span lang="my">ဓမ္မ</span></div>
+                    <div class="book"><span lang="my">သမိုင်း</span></div>
+                    <div class="book"><span lang="my">စာပေ</span></div>
+                  </div>
+                  <div class="audio-row">
+                    <span class="audio-play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 5v14l11-7z"/></svg></span>
+                    <span class="wave" aria-hidden="true"><i style="height:35%"></i><i style="height:70%"></i><i style="height:45%"></i><i style="height:90%"></i><i style="height:55%"></i><i style="height:75%"></i><i style="height:30%"></i><i style="height:65%"></i><i style="height:85%"></i><i style="height:50%"></i><i style="height:72%"></i><i style="height:38%"></i></span>
+                    <span class="audio-time">12:40</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="project-copy">
+              <div class="project-meta">
+                <span class="mono">/04</span>
+                <span class="live-pill"><span class="status-dot"></span>Live</span>
+              </div>
+              <h3>Nwe Nyein Hill Monastery</h3>
+              <span class="project-domain">nwenyein.vercel.app</span>
+              <p class="project-desc">A digital archive for Dhamma teachings, monastery history, chants, and an e-book library — built to keep the collection readable on any device.</p>
+              <ul class="tag-row"><li>Web</li><li>Admin dashboard</li><li>Library</li></ul>
+              <span class="project-cta">Open archive <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+            </div>
+          </a>
+
+          <a class="project" href="https://myanmarunicodefonts.vercel.app" target="_blank" rel="noopener noreferrer" data-project data-categories="web utilities" data-reveal style="--delay:120ms" aria-label="Open Myanmar Unicode Fonts (opens in a new tab)">
+            <div class="project-media" aria-hidden="true">
+              <div class="mock mock--mini">
+                <div class="mock-bar">
+                  <span class="mock-dots"><i></i><i></i><i></i></span>
+                  <span class="mock-url">myanmarunicodefonts.vercel.app</span>
+                  <span class="mock-status"><span class="status-dot"></span>live</span>
+                </div>
+                <div class="mock-body">
+                  <div class="mock-header"><span class="mono">Unicode specimen</span><span class="mock-chip">42 families</span></div>
+                  <p class="font-specimen" lang="my">မြန်မာ</p>
+                  <div class="font-rows">
+                    <div class="font-row is-active"><span>Noto Sans Myanmar</span><span class="mono">Aa</span></div>
+                    <div class="font-row"><span>Padauk</span><span class="mono">မြ</span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="project-copy">
+              <div class="project-meta">
+                <span class="mono">/05</span>
+                <span class="live-pill"><span class="status-dot"></span>Live</span>
+              </div>
+              <h3>Myanmar Unicode Fonts</h3>
+              <span class="project-domain">myanmarunicodefonts.vercel.app</span>
+              <p class="project-desc">A focused utility for Myanmar typography: browse Unicode font families, compare rendering, and copy what you need without installing a desktop app.</p>
+              <ul class="tag-row"><li>TypeScript</li><li>CSS</li><li>Typography</li></ul>
+              <span class="project-cta">Browse fonts <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+            </div>
+          </a>
+
+          <a class="project" href="https://titanedu.vercel.app/game" target="_blank" rel="noopener noreferrer" data-project data-categories="web education" data-reveal style="--delay:60ms" aria-label="Play TitanEdu Game Hub (opens in a new tab)">
             <div class="project-media" aria-hidden="true">
               <div class="mock mock--mini">
                 <div class="mock-bar">
@@ -2727,82 +3097,14 @@
             </div>
             <div class="project-copy">
               <div class="project-meta">
-                <span class="mono">/03</span>
+                <span class="mono">/06</span>
                 <span class="live-pill"><span class="status-dot"></span>Live</span>
               </div>
-              <h3>Titan Edu Interactive Games</h3>
+              <h3>TitanEdu Game Hub</h3>
               <span class="project-domain">titanedu.vercel.app/game</span>
-              <p class="project-desc">Browser-based learning games that turn classroom topics into short, replayable challenges. Designed alongside instructors, with progress feedback for students.</p>
+              <p class="project-desc">Browser-based learning games that turn classroom topics into short, replayable challenges, with progress feedback built for students and instructors.</p>
               <ul class="tag-row"><li>React</li><li>TypeScript</li><li>Game UI</li></ul>
               <span class="project-cta">Play now <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
-            </div>
-          </a>
-
-          <a class="project" href="https://myanmarunicodefonts.vercel.app" target="_blank" rel="noopener noreferrer" data-project data-categories="utilities" data-reveal style="--delay:60ms" aria-label="Visit Myanmar Unicode Fonts (opens in a new tab)">
-            <div class="project-media" aria-hidden="true">
-              <div class="mock mock--mini">
-                <div class="mock-bar">
-                  <span class="mock-dots"><i></i><i></i><i></i></span>
-                  <span class="mock-url">myanmarunicodefonts.vercel.app</span>
-                  <span class="mock-status"><span class="status-dot"></span>live</span>
-                </div>
-                <div class="mock-body">
-                  <div class="mock-header"><span class="mono">Unicode specimen</span><span class="mock-chip">42 families</span></div>
-                  <p class="font-specimen" lang="my">မြန်မာ</p>
-                  <div class="font-rows">
-                    <div class="font-row is-active"><span>Noto Sans Myanmar</span><span class="mono">Aa</span></div>
-                    <div class="font-row"><span>Padauk</span><span class="mono">မြ</span></div>
-                    <div class="font-row"><span>Myanmar Text</span><span class="mono">က</span></div>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div class="project-copy">
-              <div class="project-meta">
-                <span class="mono">/04</span>
-                <span class="live-pill"><span class="status-dot"></span>Live</span>
-              </div>
-              <h3>Myanmar Unicode Fonts</h3>
-              <span class="project-domain">myanmarunicodefonts.vercel.app</span>
-              <p class="project-desc">A focused utility for Myanmar typography: browse Unicode font families, compare rendering, and copy what you need without installing a desktop app.</p>
-              <ul class="tag-row"><li>TypeScript</li><li>CSS</li><li>Typography</li></ul>
-              <span class="project-cta">Visit site <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
-            </div>
-          </a>
-
-          <a class="project" href="https://feedback.ucsh.edu.mm" target="_blank" rel="noopener noreferrer" data-project data-categories="web" data-reveal style="--delay:120ms" aria-label="Visit the Student Feedback Information System (opens in a new tab)">
-            <div class="project-media" aria-hidden="true">
-              <div class="mock mock--mini">
-                <div class="mock-bar">
-                  <span class="mock-dots"><i></i><i></i><i></i></span>
-                  <span class="mock-url">feedback.ucsh.edu.mm</span>
-                  <span class="mock-status"><span class="status-dot"></span>live</span>
-                </div>
-                <div class="mock-body">
-                  <div class="mock-header"><span class="mono">Course feedback</span><span class="mock-chip">Anonymous</span></div>
-                  <div class="rating-row">
-                    <span class="rating-dot is-on"></span>
-                    <span class="rating-dot is-on"></span>
-                    <span class="rating-dot is-on"></span>
-                    <span class="rating-dot is-on"></span>
-                    <span class="rating-dot"></span>
-                  </div>
-                  <div class="field"></div>
-                  <div class="field is-text"></div>
-                  <span class="mock-submit">Submit feedback</span>
-                </div>
-              </div>
-            </div>
-            <div class="project-copy">
-              <div class="project-meta">
-                <span class="mono">/05</span>
-                <span class="live-pill"><span class="status-dot"></span>Live</span>
-              </div>
-              <h3>Student Feedback Information System</h3>
-              <span class="project-domain">feedback.ucsh.edu.mm</span>
-              <p class="project-desc">An institutional feedback channel for course and service evaluations, with structured reporting for staff who need decisions, not raw exports.</p>
-              <ul class="tag-row"><li>PHP</li><li>MySQL</li><li>Reporting</li></ul>
-              <span class="project-cta">Visit site <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
             </div>
           </a>
         </div>

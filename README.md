@@ -191,14 +191,15 @@ Click any card to open the live project.
     <td align="center"><a href="https://myanmarfont.vercel.app/" aria-label="Myanmar Font live site"><img src="./assets/projects/myanmar-font.svg" alt="Myanmar Font — web utility for exploring Myanmar fonts" width="340" /></a></td>
   </tr>
   <tr>
-    <td align="center"><a href="https://alumni.ucsh.edu.mm" aria-label="Alumni Network live site"><img src="./assets/projects/alumni-network.svg" alt="Alumni Network — university alumni community platform" width="340" /></a></td>
     <td align="center"><a href="https://nwenyein.vercel.app/" aria-label="Nwe Nyein Hill Monastery live site"><img src="./assets/projects/nwe-nyein.svg" alt="Nwe Nyein Hill Monastery — digital archive" width="340" /></a></td>
+    <td align="center"><a href="https://myanmarunicodefonts.vercel.app/" aria-label="Myanmar Unicode Fonts live site"><img src="./assets/projects/myanmar-unicode-fonts.svg" alt="Myanmar Unicode Fonts — Unicode font browser" width="340" /></a></td>
   </tr>
   <tr>
-    <td align="center"><a href="https://myanmarunicodefonts.vercel.app/" aria-label="Myanmar Unicode Fonts live site"><img src="./assets/projects/myanmar-unicode-fonts.svg" alt="Myanmar Unicode Fonts — Unicode font browser" width="340" /></a></td>
-    <td align="center"><a href="https://titanedu.vercel.app/game" aria-label="TitanEdu Game live site"><img src="./assets/projects/titanedu-game.svg" alt="TitanEdu Game — interactive educational browser game" width="340" /></a></td>
+    <td colspan="2" align="center"><a href="https://titanedu.vercel.app/game" aria-label="TitanEdu Game live site"><img src="./assets/projects/titanedu-game.svg" alt="TitanEdu Game — interactive educational browser game" width="340" /></a></td>
   </tr>
 </table>
+
+<p align="center"><sub><b>Institutional systems</b> · <a href="https://alumni.ucsh.edu.mm">Alumni Network</a> · <a href="https://leave.ucsh.edu.mm">Staff Leave</a> · <a href="https://feedback.ucsh.edu.mm">Student Feedback</a></sub></p>
 
 <img src="./assets/section-divider.svg" width="100%" alt="" />
 
