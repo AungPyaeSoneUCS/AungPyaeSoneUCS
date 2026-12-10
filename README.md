@@ -224,7 +224,7 @@ Click any card to open the live project.
   <a href="https://github.com/AungPyaeSoneUCS/AungPyaeSoneUCS/stargazers" aria-label="Star this repository">
     <img src="https://img.shields.io/github/stars/AungPyaeSoneUCS/AungPyaeSoneUCS?style=for-the-badge&logo=github&logoColor=white&label=Star" alt="Star this repository" />
   </a>
-  <p><sub>Designed with HTML, CSS, JavaScript &amp; animated SVG · <a href="https://AungPyaeSoneUCS.github.io/AungPyaeSoneUCS/">View the interactive portfolio</a></sub></p>
+  <p><sub>Designed with HTML, CSS, JavaScript &amp; animated SVG · installable PWA with offline shell · <a href="https://AungPyaeSoneUCS.github.io/AungPyaeSoneUCS/">View the interactive portfolio</a></sub></p>
 </div>
 
 <img src="https://capsule-render.vercel.app/api?type=waving&height=120&section=footer&color=0:020617,45:1d4ed8,100:7c3aed" width="100%" alt="Footer" />
