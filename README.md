@@ -197,6 +197,10 @@ Click any card to open the live project.
   <tr>
     <td colspan="2" align="center"><a href="https://titanedu.vercel.app/game" aria-label="TitanEdu Game live site"><img src="./assets/projects/titanedu-game.svg" alt="TitanEdu Game — interactive educational browser game" width="340" /></a></td>
   </tr>
+  <tr>
+    <td align="center"><a href="https://daylightweather.vercel.app/" aria-label="Daylight Weather live site"><img src="./assets/projects/daylight-weather.svg" alt="Daylight Weather — live weather app with a clean, clear forecast view" width="340" /></a></td>
+    <td align="center"><a href="https://yangonybsguide.vercel.app/" aria-label="Yangon YBS Guide live site"><img src="./assets/projects/yangon-ybs-guide.svg" alt="Yangon YBS Guide — guide for Yangon bus routes and stops" width="340" /></a></td>
+  </tr>
 </table>
 
 <p align="center"><sub><b>Institutional systems</b> · <a href="https://alumni.ucsh.edu.mm">Alumni Network</a> · <a href="https://leave.ucsh.edu.mm">Staff Leave</a> · <a href="https://feedback.ucsh.edu.mm">Student Feedback</a></sub></p>
