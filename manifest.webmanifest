@@ -1,4 +1,5 @@
 {
+  "id": "./",
   "name": "Aung Pyae Sone — Full-Stack Developer & Instructor",
   "short_name": "APS Portfolio",
   "description": "Portfolio of Aung Pyae Sone: production web platforms, cross-platform mobile apps, and the Linux infrastructure underneath them.",
@@ -7,6 +8,7 @@
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
   "orientation": "any",
   "background_color": "#171717",
   "theme_color": "#171717",

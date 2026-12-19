@@ -1,7 +1,7 @@
 /* Aung Pyae Sone — portfolio service worker.
    Network-first navigations, stale-while-revalidate assets, offline shell. */
 
-const VERSION = 'aps-portfolio-v4';
+const VERSION = 'aps-portfolio-v5';
 const PRECACHE = VERSION + '-precache';
 const RUNTIME = VERSION + '-runtime';
 
@@ -9,10 +9,24 @@ const CORE = [
   './',
   './index.html',
   './manifest.webmanifest',
+  './assets/og-cover.png',
+  './assets/profile-banner.svg',
+  './assets/section-divider.svg',
   './assets/icons/icon-192.png',
   './assets/icons/icon-512.png',
   './assets/icons/icon-maskable-512.png',
   './assets/icons/apple-touch-icon.png',
+  './assets/projects/alumni-network.svg',
+  './assets/projects/burmese-programming.svg',
+  './assets/projects/daylight-weather.svg',
+  './assets/projects/fonts-convertor.svg',
+  './assets/projects/myanmar-font.svg',
+  './assets/projects/myanmar-phone-number.svg',
+  './assets/projects/myanmar-typing.svg',
+  './assets/projects/myanmar-unicode-fonts.svg',
+  './assets/projects/nwe-nyein.svg',
+  './assets/projects/titanedu-game.svg',
+  './assets/projects/yangon-ybs-guide.svg',
 ];
 
 self.addEventListener('install', (event) => {

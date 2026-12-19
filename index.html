@@ -8,6 +8,7 @@
   <meta name="description" content="Aung Pyae Sone is a full-stack developer and instructor in Yangon, building production web platforms, React Native apps, and self-hosted Linux infrastructure.">
   <meta name="author" content="Aung Pyae Sone">
   <meta name="robots" content="index, follow">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="color-scheme" content="dark">
 
   <!-- Open Graph -->
@@ -17,6 +18,7 @@
   <meta property="og:description" content="Production web platforms, cross-platform mobile apps, and the Linux infrastructure underneath them. Built by a developer who also teaches.">
   <meta property="og:url" content="https://AungPyaeSoneUCS.github.io/AungPyaeSoneUCS/">
   <meta property="og:image" content="https://AungPyaeSoneUCS.github.io/AungPyaeSoneUCS/assets/og-cover.png">
+  <meta property="og:image:secure_url" content="https://AungPyaeSoneUCS.github.io/AungPyaeSoneUCS/assets/og-cover.png">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -34,13 +36,56 @@
 
   <!-- PWA -->
   <link rel="manifest" href="manifest.webmanifest">
-  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Aung Pyae Sone">
 
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='12'%20fill='%230f0f0f'/%3E%3Crect%20x='.5'%20y='.5'%20width='63'%20height='63'%20rx='11.5'%20fill='none'%20stroke='%232e2e2e'/%3E%3Ctext%20x='32'%20y='40'%20font-family='monospace'%20font-size='20'%20letter-spacing='1'%20fill='%233ecf8e'%20text-anchor='middle'%3EAPS%3C/text%3E%3C/svg%3E">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://AungPyaeSoneUCS.github.io/AungPyaeSoneUCS/#website",
+        "url": "https://AungPyaeSoneUCS.github.io/AungPyaeSoneUCS/",
+        "name": "Aung Pyae Sone — Portfolio",
+        "inLanguage": "en"
+      },
+      {
+        "@type": "Person",
+        "@id": "https://AungPyaeSoneUCS.github.io/AungPyaeSoneUCS/#person",
+        "name": "Aung Pyae Sone",
+        "url": "https://AungPyaeSoneUCS.github.io/AungPyaeSoneUCS/",
+        "image": "https://AungPyaeSoneUCS.github.io/AungPyaeSoneUCS/assets/og-cover.png",
+        "jobTitle": "Full-Stack Developer & Instructor",
+        "description": "Full-stack developer and instructor in Yangon building production web platforms, React Native apps, and self-hosted Linux infrastructure.",
+        "email": "mailto:aungpyaesone.ucsm@gmail.com",
+        "homeLocation": {
+          "@type": "Place",
+          "name": "Yangon, Myanmar"
+        },
+        "sameAs": [
+          "https://github.com/AungPyaeSoneUCS",
+          "https://www.youtube.com/@AungPyaeSoneUCSB"
+        ],
+        "knowsAbout": [
+          "Web Development",
+          "React",
+          "Next.js",
+          "Laravel",
+          "React Native",
+          "Linux Server Administration",
+          "Docker",
+          "Nginx"
+        ]
+      }
+    ]
+  }
+  </script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -3044,7 +3089,7 @@
             </div>
           </a>
 
-          <a class="project" href="https://myanmarunicodefonts.vercel.app" target="_blank" rel="noopener noreferrer" data-project data-categories="web utilities" data-reveal style="--delay:120ms" aria-label="Open Myanmar Unicode Fonts (opens in a new tab)">
+          <a class="project" href="https://myanmarunicodefonts.vercel.app/" target="_blank" rel="noopener noreferrer" data-project data-categories="web utilities" data-reveal style="--delay:120ms" aria-label="Open Myanmar Unicode Fonts (opens in a new tab)">
             <div class="project-media" aria-hidden="true">
               <div class="mock mock--mini">
                 <div class="mock-bar">
