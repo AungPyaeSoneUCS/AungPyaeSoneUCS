@@ -1,5 +1,7 @@
 User-agent: *
 Allow: /
+Disallow: /aps-admin/
+Disallow: /_data/
 
 # Portfolio of Aung Pyae Sone — static single-page site.
 # Contact: aungpyaesone.ucsm@gmail.com

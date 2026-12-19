@@ -2540,6 +2540,58 @@
       .visual-foot .mono { font-size: 0.40625rem; }
     }
 
+    /* ===================== PUBLIC FORM CARDS ===================== */
+    .form-card {
+      margin-top: 1.5rem;
+      padding: clamp(1.25rem, 3vw, 1.75rem);
+      background: var(--bg-button);
+      border: 1px solid var(--border-standard);
+      border-radius: var(--radius-secondary);
+    }
+    .form-card-head { margin-bottom: 1.25rem; }
+    .form-card-head h3 { margin-top: .35rem; font-size: 1.15rem; }
+    .form-card-head p { margin-top: .5rem; color: var(--text-secondary); font-size: .8125rem; }
+    .form-grid { display: grid; gap: 1rem; }
+    @media (min-width: 680px) {
+      .form-grid--two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .form-field { display: grid; gap: .4rem; }
+    .form-field label {
+      color: var(--text-secondary);
+      font-family: var(--mono);
+      font-size: .625rem;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    .form-field input,
+    .form-field textarea {
+      width: 100%;
+      padding: .75rem .85rem;
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      border: 1px solid var(--border-standard);
+      border-radius: var(--radius-secondary);
+      font-family: var(--font-sans);
+      font-size: .875rem;
+      outline: none;
+      transition: border-color .2s var(--ease);
+    }
+    .form-field input:focus,
+    .form-field textarea:focus { border-color: var(--brand-green); }
+    .form-field textarea { min-height: 120px; resize: vertical; line-height: 1.55; }
+    .form-field input::placeholder,
+    .form-field textarea::placeholder { color: var(--text-muted); }
+    .form-hint { color: var(--text-muted); font-size: .7rem; }
+    .form-feedback {
+      margin-top: .85rem;
+      color: var(--brand-green);
+      font-family: var(--mono);
+      font-size: .75rem;
+    }
+    .form-feedback.is-error { color: #f87171; }
+    .form-honeypot { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+    .suggest-btn { align-self: start; }
+
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       *, *::before, *::after {
@@ -2886,6 +2938,7 @@
             <button class="filter-pill" type="button" data-filter="utilities" aria-pressed="false">Utilities</button>
           </div>
           <span class="filter-count mono" id="filter-status" role="status" aria-live="polite">Showing 10 projects</span>
+          <button class="filter-pill suggest-btn" type="button" data-open-dialog="suggest-dialog">+ Suggest a project</button>
         </div>
 
         <div class="system-strip" data-reveal aria-labelledby="system-strip-title">
@@ -3604,6 +3657,39 @@
             </div>
           </aside>
         </div>
+
+        <form class="form-card" id="contact-form" novalidate data-submit-form="message">
+          <div class="form-card-head">
+            <span class="mono">message.md</span>
+            <h3>Or leave a message here</h3>
+            <p>It goes straight into my inbox — no mailing list, no follow-up spam.</p>
+          </div>
+          <div class="form-grid form-grid--two">
+            <div class="form-field">
+              <label for="contact-name">Name</label>
+              <input id="contact-name" name="name" type="text" autocomplete="name" maxlength="80" placeholder="Your name" required>
+            </div>
+            <div class="form-field">
+              <label for="contact-email">Email</label>
+              <input id="contact-email" name="email" type="email" autocomplete="email" maxlength="120" placeholder="you@example.com" required>
+            </div>
+          </div>
+          <div class="form-grid" style="margin-top:1rem">
+            <div class="form-field">
+              <label for="contact-message">Message</label>
+              <textarea id="contact-message" name="message" maxlength="4000" placeholder="What are you building?" required></textarea>
+              <span class="form-hint">At least 10 characters.</span>
+            </div>
+          </div>
+          <div class="form-honeypot" aria-hidden="true">
+            <label for="contact-website">Website</label>
+            <input id="contact-website" name="website" type="text" tabindex="-1" autocomplete="off">
+          </div>
+          <p class="form-feedback" id="contact-feedback" role="status" aria-live="polite" hidden></p>
+          <div class="cta-actions" style="margin-top:1.25rem">
+            <button class="btn btn--primary" type="submit" data-submit-button>Send message</button>
+          </div>
+        </form>
       </div>
     </section>
   </main>
@@ -3672,6 +3758,60 @@
       </div>
     </div>
   </footer>
+
+  <dialog id="suggest-dialog" aria-labelledby="suggest-title">
+    <div class="dialog-shell">
+      <div class="dialog-head">
+        <div>
+          <span class="mono">Submit / 01</span>
+          <h2 id="suggest-title">Suggest a project</h2>
+        </div>
+        <button class="dialog-close" type="button" data-close-dialog aria-label="Close project suggestion">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+      <div class="dialog-body">
+        <p>Built something with a Myanmar angle? Send the link. Submissions are reviewed before they appear anywhere.</p>
+        <form class="form-card" id="project-form" novalidate data-submit-form="project">
+          <div class="form-grid form-grid--two">
+            <div class="form-field">
+              <label for="project-title">Title</label>
+              <input id="project-title" name="title" type="text" maxlength="120" placeholder="Project name" required>
+            </div>
+            <div class="form-field">
+              <label for="project-url">URL</label>
+              <input id="project-url" name="url" type="url" maxlength="300" placeholder="https://…" required>
+            </div>
+          </div>
+          <div class="form-grid" style="margin-top:1rem">
+            <div class="form-field">
+              <label for="project-description">Description</label>
+              <textarea id="project-description" name="description" maxlength="1200" placeholder="What does it do?" required></textarea>
+              <span class="form-hint">At least 10 characters.</span>
+            </div>
+          </div>
+          <div class="form-grid form-grid--two" style="margin-top:1rem">
+            <div class="form-field">
+              <label for="project-category">Category</label>
+              <input id="project-category" name="category" type="text" maxlength="40" placeholder="web / education / utilities">
+            </div>
+            <div class="form-field">
+              <label for="project-submitted-by">Your name <span class="form-hint">(optional)</span></label>
+              <input id="project-submitted-by" name="submittedBy" type="text" maxlength="120" autocomplete="name" placeholder="Anonymous">
+            </div>
+          </div>
+          <div class="form-honeypot" aria-hidden="true">
+            <label for="project-website">Website</label>
+            <input id="project-website" name="website" type="text" tabindex="-1" autocomplete="off">
+          </div>
+          <p class="form-feedback" id="project-feedback" role="status" aria-live="polite" hidden></p>
+          <div class="cta-actions" style="margin-top:1.25rem">
+            <button class="btn btn--primary" type="submit" data-submit-button>Submit for review</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </dialog>
 
   <dialog id="privacy-dialog" aria-labelledby="privacy-title">
     <div class="dialog-shell">
@@ -3746,6 +3886,11 @@
   </button>
 
   <div class="toast" role="status" aria-live="polite" data-toast></div>
+
+  <script>
+    /* Deploy worker.js, then paste its URL here. Empty = mailto fallback. */
+    window.APS_SUBMIT_ENDPOINT = '';
+  </script>
 
   <script>
     (() => {
@@ -3961,6 +4106,76 @@
           showToast('Installed. Open it from your home screen or app list.');
         });
       }
+
+      /* ---------- public forms → Cloudflare form gateway ----------
+         Set window.APS_SUBMIT_ENDPOINT to the deployed worker URL.
+         Until then, submissions fall back to the visitor's mail app. */
+      const SUBMIT_ENDPOINT = (window.APS_SUBMIT_ENDPOINT || '').replace(/\/$/, '');
+
+      const setFeedback = (form, message, isError) => {
+        const feedback = document.getElementById(form.id.replace('-form', '-feedback'));
+        if (!feedback) return;
+        feedback.textContent = message;
+        feedback.classList.toggle('is-error', Boolean(isError));
+        feedback.hidden = false;
+      };
+
+      const mailtoFallback = (kind, data) => {
+        const subject = kind === 'message'
+          ? `Portfolio message from ${data.name}`
+          : `Project suggestion: ${data.title}`;
+        const body = kind === 'message'
+          ? `${data.message}\n\n— ${data.name} (${data.email})`
+          : `${data.description}\n\n${data.url}\n— ${data.submittedBy || 'Anonymous'}`;
+        window.location.href = `mailto:aungpyaesone.ucsm@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      };
+
+      document.querySelectorAll('[data-submit-form]').forEach((form) => {
+        form.addEventListener('submit', async (event) => {
+          event.preventDefault();
+          const kind = form.dataset.submitForm;
+          const data = Object.fromEntries(new FormData(form).entries());
+          const button = form.querySelector('[data-submit-button]');
+
+          const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email || '');
+          const urlOk = /^https?:\/\/[^\s]+$/i.test(data.url || '');
+          const valid = kind === 'message'
+            ? data.name && emailOk && (data.message || '').trim().length >= 10
+            : data.title && urlOk && (data.description || '').trim().length >= 10;
+
+          if (!valid) {
+            setFeedback(form, kind === 'message'
+              ? 'Add your name, a valid email, and at least 10 characters in the message.'
+              : 'Add a title, a valid http(s) URL, and at least 10 characters in the description.', true);
+            return;
+          }
+
+          if (!SUBMIT_ENDPOINT) {
+            setFeedback(form, 'Gateway not connected yet — opening your email app instead.', true);
+            mailtoFallback(kind, data);
+            return;
+          }
+
+          button.disabled = true;
+          setFeedback(form, 'Sending…', false);
+          try {
+            const response = await fetch(`${SUBMIT_ENDPOINT}/${kind === 'message' ? 'message' : 'project'}`, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(data),
+            });
+            if (!response.ok) throw new Error(`Request failed (${response.status})`);
+            form.reset();
+            setFeedback(form, kind === 'message' ? 'Message sent. I will reply within one working day.' : 'Submitted for review. Thank you.', false);
+            const dialog = form.closest('dialog');
+            if (dialog) window.setTimeout(() => dialog.close(), 1400);
+          } catch {
+            setFeedback(form, 'Could not send right now. Please email me directly instead.', true);
+          } finally {
+            button.disabled = false;
+          }
+        });
+      });
 
       /* ---------- service worker + offline shell ---------- */
       if ('serviceWorker' in navigator && window.isSecureContext) {

@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#171717">
+  <title>APS · Control Room</title>
+  <link rel="stylesheet" href="./admin.css">
+</head>
+<body>
+  <div class="shell">
+
+    <!-- ============================ LOGIN ============================ -->
+    <section class="view login-view" id="login-view" aria-labelledby="login-title">
+      <div class="login-card">
+        <div class="login-head">
+          <span class="brand-mark" aria-hidden="true">APS</span>
+          <div>
+            <p class="eyebrow">Private / Control room</p>
+            <h1 id="login-title">Portfolio admin</h1>
+          </div>
+        </div>
+
+        <p class="login-intro">Two steps: the account check, then a GitHub token for real repository access.</p>
+
+        <!-- Step 1: account gate (cosmetic, see admin.js) -->
+        <form id="account-form" class="step" novalidate>
+          <p class="step-label"><span>01</span> Account</p>
+          <label for="account-email">Email</label>
+          <input id="account-email" name="email" type="email" autocomplete="username" placeholder="you@example.com" required>
+          <label for="account-password">Password</label>
+          <input id="account-password" name="password" type="password" autocomplete="current-password" placeholder="••••••••" required>
+          <p class="form-error" id="account-error" role="alert" hidden></p>
+          <button class="btn btn--primary" type="submit">Continue</button>
+        </form>
+
+        <!-- Step 2: real auth -->
+        <form id="token-form" class="step" hidden novalidate>
+          <p class="step-label"><span>02</span> GitHub access</p>
+          <label for="admin-token">Personal access token</label>
+          <input id="admin-token" name="token" type="password" autocomplete="off" placeholder="github_pat_…" required>
+          <p class="field-hint">Fine-grained token with <code>Contents: read and write</code> on the portfolio repo. Stored in this browser tab only.</p>
+          <p class="form-error" id="token-error" role="alert" hidden></p>
+          <div class="btn-row">
+            <button class="btn btn--ghost" type="button" id="back-to-account">Back</button>
+            <button class="btn btn--primary" type="submit" id="token-submit">Open dashboard</button>
+          </div>
+        </form>
+
+        <p class="login-foot">The account step is a UI gate only. The GitHub token is what actually authorises writes.</p>
+      </div>
+    </section>
+
+    <!-- ========================== DASHBOARD ========================== -->
+    <section class="view dashboard-view" id="dashboard-view" aria-labelledby="dash-title" hidden>
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">APS / Private</p>
+          <h1 id="dash-title">Control room</h1>
+        </div>
+        <div class="topbar-actions">
+          <button class="btn btn--ghost btn--sm" type="button" id="refresh-btn">Refresh</button>
+          <button class="btn btn--ghost btn--sm" type="button" id="signout-btn">Sign out</button>
+        </div>
+      </header>
+
+      <div class="stats" aria-label="Overview">
+        <div class="stat"><span class="stat-value" id="stat-messages">—</span><span class="stat-label">New messages</span></div>
+        <div class="stat"><span class="stat-value" id="stat-pending">—</span><span class="stat-label">Pending projects</span></div>
+        <div class="stat"><span class="stat-value" id="stat-approved">—</span><span class="stat-label">Approved projects</span></div>
+      </div>
+
+      <div class="panel">
+        <div class="tabs" role="tablist" aria-label="Admin sections">
+          <button class="tab is-active" type="button" role="tab" id="tab-messages" aria-controls="panel-messages" aria-selected="true" data-tab="messages">Messages</button>
+          <button class="tab" type="button" role="tab" id="tab-projects" aria-controls="panel-projects" aria-selected="false" data-tab="projects">Projects</button>
+        </div>
+
+        <div class="tab-panel" id="panel-messages" role="tabpanel" aria-labelledby="tab-messages">
+          <p class="empty" id="messages-empty" hidden>No messages yet.</p>
+          <ul class="entry-list" id="message-list"></ul>
+        </div>
+
+        <div class="tab-panel" id="panel-projects" role="tabpanel" aria-labelledby="tab-projects" hidden>
+          <h2 class="subhead">Awaiting review</h2>
+          <p class="empty" id="pending-empty" hidden>No projects waiting for review.</p>
+          <ul class="entry-list" id="pending-list"></ul>
+
+          <h2 class="subhead">Approved</h2>
+          <p class="empty" id="approved-empty" hidden>Nothing approved yet.</p>
+          <ul class="entry-list" id="approved-list"></ul>
+        </div>
+      </div>
+
+      <p class="dash-foot" id="last-updated" aria-live="polite"></p>
+    </section>
+
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="./admin.js" defer></script>
+</body>
+</html>
