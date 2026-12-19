@@ -1,44 +1,26 @@
-/* APS Control Room — GitHub Contents API backed admin.
+/* APS Control Room — email/password login against the SQLite-backed worker.
  *
- * Auth model:
- *  - Step 1 (email/password) is a cosmetic UI gate. It is intentionally
- *    visible in source; it is NOT a security boundary.
- *  - Step 2 (GitHub PAT) is the real credential. It is held in sessionStorage
- *    only, sent to api.github.com, and never persisted to a file.
+ * The password is never stored here. Sign-in returns a short-lived signed
+ * token kept in sessionStorage for this tab only.
  *
- * Change CONFIG below if the repo, branch, or data paths move.
+ * Set window.APS_API_BASE in index.html to the deployed worker URL.
  */
 (() => {
   'use strict';
 
-  const CONFIG = {
-    owner: 'AungPyaeSoneUCS',
-    repo: 'AungPyaeSoneUCS',
-    branch: 'main',
-    files: {
-      messages: '_data/messages.json',
-      projects: '_data/projects.json',
-    },
-    // Cosmetic gate only — see the note above. Do not reuse this password elsewhere.
-    account: {
-      email: 'aungpyaesone.ucsm@gmail.com',
-      password: 'Soh@#$2026',
-    },
-  };
-
+  const API = (window.APS_API_BASE || '').replace(/\/$/, '');
   const TOKEN_KEY = 'aps_admin_token';
+  const EMAIL_KEY = 'aps_admin_email';
   const $ = (id) => document.getElementById(id);
 
   const views = { login: $('login-view'), dashboard: $('dashboard-view') };
-  const accountForm = $('account-form');
-  const tokenForm = $('token-form');
-  const accountError = $('account-error');
-  const tokenError = $('token-error');
+  const loginForm = $('login-form');
+  const loginError = $('login-error');
+  const loginSubmit = $('login-submit');
   const toast = $('toast');
 
   let token = sessionStorage.getItem(TOKEN_KEY) || '';
-  let snapshot = { messages: [], pending: [], approved: [] };
-  let revision = { messages: '', projects: '' };
+  let accountEmail = sessionStorage.getItem(EMAIL_KEY) || '';
   let toastTimer;
 
   /* ------------------------------- helpers ------------------------------- */
@@ -71,53 +53,27 @@
     });
   };
 
-  /* ---------------------------- GitHub API ------------------------------- */
+  /* --------------------------------- API --------------------------------- */
 
   async function api(path, options = {}) {
-    const response = await fetch(`https://api.github.com${path}`, {
+    if (!API) {
+      throw new Error('Admin API is not configured. Set APS_API_BASE in aps-admin/index.html.');
+    }
+    const response = await fetch(`${API}${path}`, {
       ...options,
       headers: {
-        Authorization: `Bearer ${token}`,
-        Accept: 'application/vnd.github+json',
-        'X-GitHub-Api-Version': '2022-11-28',
         'Content-Type': 'application/json',
+        ...(token ? { Authorization: `Bearer ${token}` } : {}),
         ...(options.headers || {}),
       },
     });
-
-    if (response.status === 401 || response.status === 403) {
-      signOut();
-      throw new Error('GitHub rejected this token. Sign in again.');
-    }
+    let body = {};
+    try { body = await response.json(); } catch { /* empty response */ }
     if (!response.ok) {
-      let detail = `Request failed (${response.status})`;
-      try {
-        const body = await response.json();
-        if (body.message) detail = body.message;
-      } catch { /* keep the status text */ }
-      throw new Error(detail);
+      if (response.status === 401) signOut();
+      throw new Error(body.error || `Request failed (${response.status})`);
     }
-    return response.status === 204 ? null : response.json();
-  }
-
-  const repoPath = () => `/repos/${CONFIG.owner}/${CONFIG.repo}`;
-
-  async function readFile(path) {
-    const file = await api(`${repoPath()}/contents/${path}?ref=${encodeURIComponent(CONFIG.branch)}`);
-    const binary = atob(String(file.content).replace(/\s/g, ''));
-    const bytes = Uint8Array.from(binary, (char) => char.charCodeAt(0));
-    const data = JSON.parse(new TextDecoder().decode(bytes));
-    return { sha: file.sha, data };
-  }
-
-  async function writeFile(path, data, message, sha) {
-    const bytes = new TextEncoder().encode(`${JSON.stringify(data, null, 2)}\n`);
-    let binary = '';
-    for (let i = 0; i < bytes.length; i += 1) binary += String.fromCharCode(bytes[i]);
-    await api(`${repoPath()}/contents/${path}`, {
-      method: 'PUT',
-      body: JSON.stringify({ message, content: btoa(binary), sha, branch: CONFIG.branch }),
-    });
+    return body;
   }
 
   /* -------------------------------- auth --------------------------------- */
@@ -125,73 +81,90 @@
   function showDashboard() {
     views.login.hidden = true;
     views.dashboard.hidden = false;
+    $('account-line').textContent = accountEmail;
     load();
   }
 
   function showLogin() {
     views.dashboard.hidden = true;
     views.login.hidden = false;
-    tokenForm.hidden = true;
-    accountForm.hidden = false;
-    $('account-email').value = '';
-    $('account-password').value = '';
-    $('admin-token').value = '';
-    clearError(accountError);
-    clearError(tokenError);
+    loginForm.reset();
+    clearError(loginError);
+    $('password-dialog').close?.();
   }
 
   function signOut() {
     token = '';
+    accountEmail = '';
     sessionStorage.removeItem(TOKEN_KEY);
+    sessionStorage.removeItem(EMAIL_KEY);
     showLogin();
   }
 
-  accountForm.addEventListener('submit', (event) => {
+  loginForm.addEventListener('submit', async (event) => {
     event.preventDefault();
-    const email = $('account-email').value.trim().toLowerCase();
-    const password = $('account-password').value;
-    if (email !== CONFIG.account.email || password !== CONFIG.account.password) {
-      showError(accountError, 'Those account details do not match.');
-      return;
-    }
-    clearError(accountError);
-    accountForm.hidden = true;
-    tokenForm.hidden = false;
-    $('admin-token').focus();
-  });
-
-  $('back-to-account').addEventListener('click', () => {
-    tokenForm.hidden = true;
-    accountForm.hidden = false;
-    clearError(tokenError);
-  });
-
-  tokenForm.addEventListener('submit', async (event) => {
-    event.preventDefault();
-    const candidate = $('admin-token').value.trim();
-    if (!candidate) {
-      showError(tokenError, 'Paste a GitHub token to continue.');
-      return;
-    }
-    const submit = $('token-submit');
-    submit.disabled = true;
-    clearError(tokenError);
+    clearError(loginError);
+    loginSubmit.disabled = true;
     try {
-      token = candidate;
-      await api(`${repoPath()}`);
+      const result = await api('/api/login', {
+        method: 'POST',
+        body: JSON.stringify({
+          email: $('admin-email').value.trim(),
+          password: $('admin-password').value,
+        }),
+      });
+      token = result.token;
+      accountEmail = result.email;
       sessionStorage.setItem(TOKEN_KEY, token);
+      sessionStorage.setItem(EMAIL_KEY, accountEmail);
       showDashboard();
       notify('Signed in.');
     } catch (error) {
-      token = '';
-      showError(tokenError, error.message || 'Could not verify that token.');
+      showError(loginError, error.message || 'Could not sign in.');
     } finally {
-      submit.disabled = false;
+      loginSubmit.disabled = false;
     }
   });
 
   $('signout-btn').addEventListener('click', signOut);
   $('refresh-btn').addEventListener('click', () => load(true));
+
+  /* ---------------------------- change password --------------------------- */
+
+  const passwordDialog = $('password-dialog');
+  $('password-btn').addEventListener('click', () => {
+    clearError($('password-error'));
+    $('password-form').reset();
+    passwordDialog.showModal();
+  });
+  const closePassword = () => passwordDialog.close();
+  $('password-close').addEventListener('click', closePassword);
+  $('password-cancel').addEventListener('click', closePassword);
+
+  $('password-form').addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const error = $('password-error');
+    clearError(error);
+    const newPassword = $('new-password').value;
+    if (newPassword.length < 10) {
+      showError(error, 'New password must be at least 10 characters.');
+      return;
+    }
+    try {
+      await api('/api/password', {
+        method: 'POST',
+        body: JSON.stringify({
+          currentPassword: $('current-password').value,
+          newPassword,
+        }),
+      });
+      passwordDialog.close();
+      $('password-form').reset();
+      notify('Password updated.');
+    } catch (caught) {
+      showError(error, caught.message || 'Could not update password.');
+    }
+  });
 
   /* -------------------------------- tabs --------------------------------- */
 
@@ -210,71 +183,68 @@
 
   /* ------------------------------- render --------------------------------- */
 
-  function messageItem(message) {
-    return `<li class="entry" data-id="${escapeHtml(message.id)}">
+  let messages = [];
+  let pending = [];
+  let approved = [];
+
+  function messageItem(item) {
+    return `<li class="entry">
       <div class="entry-head">
-        <h3 class="entry-title">${escapeHtml(message.name || 'Anonymous')}</h3>
-        <span class="entry-meta">${escapeHtml(formatDate(message.createdAt))}</span>
+        <h3 class="entry-title">${escapeHtml(item.name || 'Anonymous')}</h3>
+        <span class="entry-meta">${escapeHtml(formatDate(item.created_at))}</span>
       </div>
-      <p class="entry-meta"><a href="mailto:${escapeHtml(message.email)}">${escapeHtml(message.email)}</a></p>
-      <p class="entry-body">${escapeHtml(message.message)}</p>
+      <p class="entry-meta"><a href="mailto:${escapeHtml(item.email)}">${escapeHtml(item.email)}</a></p>
+      <p class="entry-body">${escapeHtml(item.message)}</p>
       <div class="entry-actions">
-        <button class="btn btn--danger btn--sm" type="button" data-action="delete-message" data-id="${escapeHtml(message.id)}">Delete</button>
+        <button class="btn btn--danger btn--sm" type="button" data-action="delete-message" data-id="${escapeHtml(item.id)}">Delete</button>
       </div>
     </li>`;
   }
 
-  function projectItem(project, approved) {
-    return `<li class="entry" data-id="${escapeHtml(project.id)}">
+  function projectItem(item, isApproved) {
+    return `<li class="entry">
       <div class="entry-head">
-        <h3 class="entry-title">${escapeHtml(project.title)}${approved ? ' <span class="badge">approved</span>' : ''}</h3>
-        <span class="entry-meta">${escapeHtml(formatDate(project.createdAt))}</span>
+        <h3 class="entry-title">${escapeHtml(item.title)}${isApproved ? ' <span class="badge">approved</span>' : ''}</h3>
+        <span class="entry-meta">${escapeHtml(formatDate(item.created_at))}</span>
       </div>
-      <p class="entry-meta">${escapeHtml(project.category || 'web')} · via ${escapeHtml(project.submittedBy || 'anonymous')}</p>
-      <p class="entry-body">${escapeHtml(project.description)}</p>
-      <p class="entry-link"><a href="${escapeHtml(project.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(project.url)}</a></p>
+      <p class="entry-meta">${escapeHtml(item.category || 'web')} · via ${escapeHtml(item.submitted_by || 'Anonymous')}</p>
+      <p class="entry-body">${escapeHtml(item.description)}</p>
+      <p class="entry-link"><a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(item.url)}</a></p>
       <div class="entry-actions">
-        ${approved
-          ? `<button class="btn btn--ghost btn--sm" type="button" data-action="unapprove" data-id="${escapeHtml(project.id)}">Move back to pending</button>`
-          : `<button class="btn btn--primary btn--sm" type="button" data-action="accept" data-id="${escapeHtml(project.id)}">Accept</button>
-             <button class="btn btn--danger btn--sm" type="button" data-action="reject" data-id="${escapeHtml(project.id)}">Reject</button>`}
+        ${isApproved
+          ? `<button class="btn btn--ghost btn--sm" type="button" data-action="unapprove" data-id="${escapeHtml(item.id)}">Move back to pending</button>`
+          : `<button class="btn btn--primary btn--sm" type="button" data-action="accept" data-id="${escapeHtml(item.id)}">Accept</button>
+             <button class="btn btn--danger btn--sm" type="button" data-action="reject" data-id="${escapeHtml(item.id)}">Reject</button>`}
       </div>
     </li>`;
   }
 
   function render() {
-    const messages = snapshot.messages;
     $('stat-messages').textContent = String(messages.length);
-    $('stat-pending').textContent = String(snapshot.pending.length);
-    $('stat-approved').textContent = String(snapshot.approved.length);
+    $('stat-pending').textContent = String(pending.length);
+    $('stat-approved').textContent = String(approved.length);
 
     $('messages-empty').hidden = messages.length > 0;
     $('message-list').innerHTML = messages.map(messageItem).join('');
 
-    $('pending-empty').hidden = snapshot.pending.length > 0;
-    $('pending-list').innerHTML = snapshot.pending.map((item) => projectItem(item, false)).join('');
+    $('pending-empty').hidden = pending.length > 0;
+    $('pending-list').innerHTML = pending.map((item) => projectItem(item, false)).join('');
 
-    $('approved-empty').hidden = snapshot.approved.length > 0;
-    $('approved-list').innerHTML = snapshot.approved.map((item) => projectItem(item, true)).join('');
+    $('approved-empty').hidden = approved.length > 0;
+    $('approved-list').innerHTML = approved.map((item) => projectItem(item, true)).join('');
 
-    $('last-updated').textContent = `Synced ${new Date().toLocaleTimeString('en-GB')} · ${CONFIG.owner}/${CONFIG.repo} @ ${CONFIG.branch}`;
+    $('last-updated').textContent = `SQLite · synced ${new Date().toLocaleTimeString('en-GB')}`;
   }
-
-  /* --------------------------------- load -------------------------------- */
 
   async function load(announce = false) {
     try {
-      const [messagesFile, projectsFile] = await Promise.all([
-        readFile(CONFIG.files.messages),
-        readFile(CONFIG.files.projects),
+      const [messageData, projectData] = await Promise.all([
+        api('/api/messages'),
+        api('/api/projects'),
       ]);
-      revision.messages = messagesFile.sha;
-      revision.projects = projectsFile.sha;
-      snapshot = {
-        messages: Array.isArray(messagesFile.data.messages) ? messagesFile.data.messages : [],
-        pending: Array.isArray(projectsFile.data.pending) ? projectsFile.data.pending : [],
-        approved: Array.isArray(projectsFile.data.approved) ? projectsFile.data.approved : [],
-      };
+      messages = Array.isArray(messageData.messages) ? messageData.messages : [];
+      pending = Array.isArray(projectData.pending) ? projectData.pending : [];
+      approved = Array.isArray(projectData.approved) ? projectData.approved : [];
       render();
       if (announce) notify('Up to date.');
     } catch (error) {
@@ -282,67 +252,32 @@
     }
   }
 
-  /* ------------------------------- actions -------------------------------- */
+  /* -------------------------------- actions ------------------------------- */
 
-  async function saveMessages(messages, message) {
-    await writeFile(CONFIG.files.messages, { messages }, message, revision.messages);
-  }
-
-  async function saveProjects(next, message) {
-    await writeFile(CONFIG.files.projects, next, message, revision.projects);
-    snapshot.pending = next.pending;
-    snapshot.approved = next.approved;
-  }
-
-  document.getElementById('dashboard-view').addEventListener('click', async (event) => {
+  $('dashboard-view').addEventListener('click', async (event) => {
     const button = event.target.closest('button[data-action]');
     if (!button) return;
 
     const { action, id } = button.dataset;
     button.disabled = true;
-
     try {
       if (action === 'delete-message') {
-        const messages = snapshot.messages.filter((item) => item.id !== id);
-        await saveMessages(messages, 'chore: delete contact message');
-        snapshot.messages = messages;
-        render();
+        await api(`/api/messages/${encodeURIComponent(id)}`, { method: 'DELETE' });
+        messages = messages.filter((item) => item.id !== id);
         notify('Message deleted.');
-        return;
-      }
-
-      const index = snapshot.pending.findIndex((item) => item.id === id);
-      const approvedIndex = snapshot.approved.findIndex((item) => item.id === id);
-      const next = {
-        pending: snapshot.pending.slice(),
-        approved: snapshot.approved.slice(),
-      };
-
-      if (action === 'accept' && index !== -1) {
-        const [project] = next.pending.splice(index, 1);
-        project.status = 'approved';
-        project.reviewedAt = new Date().toISOString();
-        next.approved.unshift(project);
-        await saveProjects(next, `chore: accept project ${project.title}`);
-        render();
+      } else if (action === 'accept') {
+        await api(`/api/projects/${encodeURIComponent(id)}/accept`, { method: 'POST' });
         notify('Project accepted.');
-      } else if (action === 'reject' && index !== -1) {
-        next.pending.splice(index, 1);
-        await saveProjects(next, 'chore: reject project suggestion');
-        render();
+      } else if (action === 'reject') {
+        await api(`/api/projects/${encodeURIComponent(id)}/reject`, { method: 'POST' });
         notify('Project rejected.');
-      } else if (action === 'unapprove' && approvedIndex !== -1) {
-        const [project] = next.approved.splice(approvedIndex, 1);
-        project.status = 'pending';
-        delete project.reviewedAt;
-        next.pending.unshift(project);
-        await saveProjects(next, `chore: unapprove project ${project.title}`);
-        render();
+      } else if (action === 'unapprove') {
+        await api(`/api/projects/${encodeURIComponent(id)}/unapprove`, { method: 'POST' });
         notify('Moved back to pending.');
       }
-    } catch (error) {
-      notify(error.message || 'Action failed. Try refreshing.', true);
       await load();
+    } catch (error) {
+      notify(error.message || 'Action failed.', true);
     } finally {
       button.disabled = false;
     }
@@ -353,7 +288,9 @@
   if (token) {
     (async () => {
       try {
-        await api(`${repoPath()}`);
+        const session = await api('/api/session');
+        accountEmail = session.email || accountEmail;
+        sessionStorage.setItem(EMAIL_KEY, accountEmail);
         showDashboard();
       } catch {
         signOut();

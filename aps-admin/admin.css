@@ -138,6 +138,27 @@ input:focus { border-color: var(--green); }
 .toast.is-visible { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
 .toast.is-error { border-color: var(--danger); }
 
+/* ------------------------------- dialog --------------------------------- */
+.account-line { margin: .4rem 0 0; color: var(--faint); font-family: var(--mono); font-size: .7rem; }
+dialog {
+  width: min(460px, calc(100vw - 2rem)); padding: 0;
+  background: var(--surface); color: var(--text);
+  border: 1px solid var(--border); border-radius: var(--radius);
+}
+dialog::backdrop { background: rgba(0, 0, 0, .72); }
+.dialog-shell { padding: 1.5rem; }
+.dialog-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; margin-bottom: 1.25rem; }
+.dialog-head h2 { margin-top: .3rem; font-size: 1.2rem; }
+.dialog-close {
+  width: 30px; height: 30px; flex: none; display: grid; place-items: center;
+  background: none; border: 1px solid var(--border); border-radius: 6px;
+  color: var(--muted); cursor: pointer;
+}
+.dialog-close svg { width: 14px; height: 14px; }
+.dialog-close:hover { color: var(--text); border-color: var(--faint); }
+.dialog-body { display: grid; gap: .9rem; }
+.dialog-body .btn-row { margin-top: .4rem; }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .001ms !important; transition-duration: .001ms !important; }
 }

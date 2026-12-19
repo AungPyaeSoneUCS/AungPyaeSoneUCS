@@ -1,7 +1,7 @@
 /* Aung Pyae Sone — portfolio service worker.
    Network-first navigations, stale-while-revalidate assets, offline shell. */
 
-const VERSION = 'aps-portfolio-v6';
+const VERSION = 'aps-portfolio-v7';
 const PRECACHE = VERSION + '-precache';
 const RUNTIME = VERSION + '-runtime';
 
@@ -76,8 +76,8 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
 
-  // The admin console and raw data files must always hit the network.
-  if (url.pathname.includes('/aps-admin/') || url.pathname.includes('/_data/')) return;
+  // The admin console must always hit the network.
+  if (url.pathname.includes('/aps-admin/')) return;
 
   // Never cache the service worker itself or range requests.
   if (url.pathname.endsWith('/sw.js') || request.headers.has('range')) return;

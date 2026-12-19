@@ -1,0 +1,14 @@
+name = "aps-portfolio-forms"
+main = "worker.js"
+compatibility_date = "2026-12-19"
+
+# SQLite (Cloudflare D1) binding used for messages, projects and admin accounts.
+[[d1_databases]]
+binding = "DB"
+database_name = "aps-portfolio"
+database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+
+# Set secrets with:
+#   wrangler secret put JWT_SECRET
+[vars]
+ALLOWED_ORIGIN = "https://aungpyaesone.vercel.app"
