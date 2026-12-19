@@ -20,7 +20,7 @@
 </div>
 
 <div align="center">
-  <a href="https://AungPyaeSoneUCS.github.io/AungPyaeSoneUCS/" aria-label="Open the live interactive portfolio">
+  <a href="https://aungpyaesone.vercel.app/" aria-label="Open the live interactive portfolio">
     <img src="https://img.shields.io/badge/LIVE-Interactive%20Portfolio-2563eb?style=for-the-badge" alt="Open the live interactive portfolio" />
   </a>
   <a href="./index.html" aria-label="View the HTML source">
@@ -233,7 +233,7 @@ Click any card to open the live project.
   <a href="https://github.com/AungPyaeSoneUCS/AungPyaeSoneUCS/stargazers" aria-label="Star this repository">
     <img src="https://img.shields.io/github/stars/AungPyaeSoneUCS/AungPyaeSoneUCS?style=for-the-badge&logo=github&logoColor=white&label=Star" alt="Star this repository" />
   </a>
-  <p><sub>Designed with HTML, CSS, JavaScript &amp; animated SVG · installable PWA with offline shell · <a href="https://AungPyaeSoneUCS.github.io/AungPyaeSoneUCS/">View the interactive portfolio</a></sub></p>
+  <p><sub>Designed with HTML, CSS, JavaScript &amp; animated SVG · installable PWA with offline shell · <a href="https://aungpyaesone.vercel.app/">View the interactive portfolio</a></sub></p>
 </div>
 
 <img src="https://capsule-render.vercel.app/api?type=waving&height=120&section=footer&color=0:020617,45:1d4ed8,100:7c3aed" width="100%" alt="Footer" />

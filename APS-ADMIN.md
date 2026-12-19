@@ -26,7 +26,7 @@ Set the secret and variables:
 
 ```bash
 wrangler secret put GITHUB_TOKEN        # fine-grained PAT, Contents: read+write on this repo
-wrangler secret put ALLOWED_ORIGIN      # https://AungPyaeSoneUCS.github.io
+wrangler secret put ALLOWED_ORIGIN      # https://aungpyaesone.vercel.app
 wrangler secret put DATA_BRANCH         # main
 ```
 
@@ -44,7 +44,7 @@ Until that value is set, the public forms fall back to opening a `mailto:` draft
 
 ## 2. Use the admin
 
-Open `https://AungPyaeSoneUCS.github.io/AungPyaeSoneUCS/aps-admin/`.
+Open `https://aungpyaesone.vercel.app/aps-admin/`.
 
 1. **Account step** — email `aungpyaesone.ucsm@gmail.com` and the configured password.
 2. **GitHub step** — paste a fine-grained Personal Access Token with `Contents: read and write` for this repository.
