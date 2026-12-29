@@ -173,37 +173,35 @@ const developer = {
 
 Click any card to open the live project.
 
-<div align="center">
-  <a href="https://myanmartypings.vercel.app/" aria-label="Myanmar Unicode Typing live site">
-    <img src="./assets/projects/myanmar-typing.svg" alt="Myanmar Unicode Typing — guided Unicode typing trainer with lessons and statistics" width="600" />
-  </a>
-  <br />
-  <sub><b>New</b> · guided lessons, live key feedback, CPM &amp; accuracy tracking, and PWA install · <a href="https://github.com/AungPyaeSoneUCS/MyanmarTyping">Source</a></sub>
-</div>
-
-<br />
-
 > 📚 Also explore the curated **[Myanmar Open Source](MYANMAR.md)** collection — 100+ repositories for Unicode, fonts, NLP, datasets, developer tools and community projects.
 
 <table align="center">
   <tr>
+    <td align="center"><a href="https://myanmartypings.vercel.app/" aria-label="Myanmar Unicode Typing live site"><img src="./assets/projects/myanmar-typing.svg" alt="Myanmar Unicode Typing — guided Unicode typing trainer with lessons and statistics" width="340" /></a></td>
     <td align="center"><a href="https://burmeseprogramming.vercel.app/" aria-label="Burmese Programming live site"><img src="./assets/projects/burmese-programming.svg" alt="Burmese Programming — learning platform for Burmese developers" width="340" /></a></td>
+  </tr>
+  <tr>
     <td align="center"><a href="https://myanmarfont.vercel.app/" aria-label="Myanmar Font live site"><img src="./assets/projects/myanmar-font.svg" alt="Myanmar Font — web utility for exploring Myanmar fonts" width="340" /></a></td>
-  </tr>
-  <tr>
     <td align="center"><a href="https://nwenyein.vercel.app/" aria-label="Nwe Nyein Hill Monastery live site"><img src="./assets/projects/nwe-nyein.svg" alt="Nwe Nyein Hill Monastery — digital archive" width="340" /></a></td>
+  </tr>
+  <tr>
     <td align="center"><a href="https://myanmarunicodefonts.vercel.app/" aria-label="Myanmar Unicode Fonts live site"><img src="./assets/projects/myanmar-unicode-fonts.svg" alt="Myanmar Unicode Fonts — Unicode font browser" width="340" /></a></td>
+    <td align="center"><a href="https://titanedu.vercel.app/game" aria-label="TitanEdu Game live site"><img src="./assets/projects/titanedu-game.svg" alt="TitanEdu Game — interactive educational browser game" width="340" /></a></td>
   </tr>
   <tr>
-    <td colspan="2" align="center"><a href="https://titanedu.vercel.app/game" aria-label="TitanEdu Game live site"><img src="./assets/projects/titanedu-game.svg" alt="TitanEdu Game — interactive educational browser game" width="340" /></a></td>
-  </tr>
-  <tr>
+    <td align="center"><a href="https://thehostelgame.vercel.app/" aria-label="The Hostel live site"><img src="./assets/projects/the-hostel-game.svg" alt="The Hostel — Burmese folk-horror investigation game set in a 1998 university hostel" width="340" /></a></td>
     <td align="center"><a href="https://daylightweather.vercel.app/" aria-label="Daylight Weather live site"><img src="./assets/projects/daylight-weather.svg" alt="Daylight Weather — live weather app with a clean, clear forecast view" width="340" /></a></td>
-    <td align="center"><a href="https://yangonybsguide.vercel.app/" aria-label="Yangon YBS Guide live site"><img src="./assets/projects/yangon-ybs-guide.svg" alt="Yangon YBS Guide — guide for Yangon bus routes and stops" width="340" /></a></td>
   </tr>
   <tr>
+    <td align="center"><a href="https://yangonybsguide.vercel.app/" aria-label="Yangon YBS Guide live site"><img src="./assets/projects/yangon-ybs-guide.svg" alt="Yangon YBS Guide — guide for Yangon bus routes and stops" width="340" /></a></td>
+    <td align="center"><a href="https://demotypescript.vercel.app/" aria-label="Demo TypeScript live site"><img src="./assets/projects/demo-typescript.svg" alt="Demo TypeScript — interactive motion lab of UI components with copy-ready source" width="340" /></a></td>
+  </tr>
+  <tr>
+    <td align="center"><a href="https://myanmarconverter.vercel.app/" aria-label="Myanmar Converter live site"><img src="./assets/projects/myanmar-converter.svg" alt="Myanmar Converter — convert Myanmar text between Unicode, Zawgyi-One, WinInnwa and Wwin_Burmese1 in your browser" width="340" /></a></td>
     <td align="center"><a href="https://fontsconvertor.vercel.app/" aria-label="Myanmar Font Converter live site"><img src="./assets/projects/fonts-convertor.svg" alt="Myanmar Font Converter — convert Myanmar text between Unicode, Zawgyi, WinInnwa and Wwin_Burmese1 in your browser" width="340" /></a></td>
-    <td align="center"><a href="https://myanmarphonenumber.vercel.app/" aria-label="Myanmar Phone Number live site"><img src="./assets/projects/myanmar-phone-number.svg" alt="Myanmar Phone Number — validate Myanmar phone numbers, detect operators and check emails locally" width="340" /></a></td>
+  </tr>
+  <tr>
+    <td colspan="2" align="center"><a href="https://myanmarphonenumber.vercel.app/" aria-label="Myanmar Phone Number live site"><img src="./assets/projects/myanmar-phone-number.svg" alt="Myanmar Phone Number — validate Myanmar phone numbers, detect operators and check emails locally" width="340" /></a></td>
   </tr>
 </table>
 

@@ -1,0 +1,41 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" width="600" height="220" viewBox="0 0 600 220" role="img" aria-labelledby="title desc">
+  <title id="title">Myanmar Converter</title>
+  <desc id="desc">Convert Myanmar text between Unicode, Zawgyi-One, WinInnwa and Wwin_Burmese1 in your browser</desc>
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f766e"/>
+      <stop offset="55%" stop-color="#14b8a6"/>
+      <stop offset="100%" stop-color="#134e4a"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="78%" cy="30%" r="45%">
+      <stop offset="0%" stop-color="#ccfbf1" stop-opacity=".55"/>
+      <stop offset="100%" stop-color="#ccfbf1" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="c"><rect width="600" height="220" rx="18"/></clipPath>
+  </defs>
+  <g clip-path="url(#c)">
+    <rect width="600" height="220" fill="#042f2e"/>
+    <rect width="600" height="220" fill="url(#g)" opacity=".92"/>
+    <rect width="600" height="220" fill="url(#glow)"/>
+    <g fill="none" stroke="#ccfbf1" stroke-opacity=".18" stroke-width="1">
+      <rect x="360" y="52" width="90" height="46" rx="10"/>
+      <rect x="486" y="52" width="90" height="46" rx="10"/>
+      <rect x="360" y="122" width="90" height="46" rx="10"/>
+      <rect x="486" y="122" width="90" height="46" rx="10"/>
+      <path d="M450 75 L486 75 M468 68 L486 75 L468 82"/>
+      <path d="M486 145 L450 145 M468 138 L450 145 L468 152"/>
+    </g>
+    <text x="405" y="81" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="14" font-weight="700" fill="#ecfeff">Uni</text>
+    <text x="531" y="81" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="14" font-weight="700" fill="#ecfeff">Zg</text>
+    <text x="405" y="151" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="700" fill="#ecfeff">Win</text>
+    <text x="531" y="151" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="700" fill="#ecfeff">Yam</text>
+    <text x="560" y="112" text-anchor="end" font-family="'Segoe UI', Arial, sans-serif" font-size="100" font-weight="800" fill="#ecfeff" opacity=".10">Aa</text>
+    <rect x="34" y="30" width="126" height="24" rx="12" fill="#fff" fill-opacity=".12" stroke="#fff" stroke-opacity=".18"/>
+    <text x="50" y="47" font-family="'Segoe UI', Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="1.4" fill="#ccfbf1">FONT CONVERTER</text>
+    <text x="34" y="118" font-family="'Segoe UI', Arial, sans-serif" font-size="31" font-weight="700" fill="#ffffff">Myanmar Converter</text>
+    <text x="34" y="148" font-family="'Segoe UI', Arial, sans-serif" font-size="13" fill="#ccfbf1">Convert between Unicode, Zawgyi, WinInnwa &amp; Wwin</text>
+    <text x="34" y="176" font-family="'Segoe UI', Arial, sans-serif" font-size="12" fill="#99f6e4">JavaScript · Browser-local · Vercel</text>
+    <text x="34" y="204" font-family="'Segoe UI', Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">CONVERT TEXT →</text>
+  </g>
+  <rect x="1" y="1" width="598" height="218" rx="18" fill="none" stroke="#ffffff" stroke-opacity=".16"/>
+</svg>
