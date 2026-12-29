@@ -201,7 +201,8 @@ Click any card to open the live project.
     <td align="center"><a href="https://fontsconvertor.vercel.app/" aria-label="Myanmar Font Converter live site"><img src="./assets/projects/fonts-convertor.svg" alt="Myanmar Font Converter — convert Myanmar text between Unicode, Zawgyi, WinInnwa and Wwin_Burmese1 in your browser" width="340" /></a></td>
   </tr>
   <tr>
-    <td colspan="2" align="center"><a href="https://myanmarphonenumber.vercel.app/" aria-label="Myanmar Phone Number live site"><img src="./assets/projects/myanmar-phone-number.svg" alt="Myanmar Phone Number — validate Myanmar phone numbers, detect operators and check emails locally" width="340" /></a></td>
+    <td align="center"><a href="https://myanmarphonenumber.vercel.app/" aria-label="Myanmar Phone Number live site"><img src="./assets/projects/myanmar-phone-number.svg" alt="Myanmar Phone Number — validate Myanmar phone numbers, detect operators and check emails locally" width="340" /></a></td>
+    <td align="center"><a href="https://systemproperties.vercel.app/" aria-label="System Properties live site"><img src="./assets/projects/system-properties.svg" alt="System Properties — browser-sandboxed hardware and network diagnostic dashboard" width="340" /></a></td>
   </tr>
 </table>
 

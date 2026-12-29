@@ -1,7 +1,7 @@
 /* Aung Pyae Sone — portfolio service worker.
    Network-first navigations, stale-while-revalidate assets, offline shell. */
 
-const VERSION = 'aps-portfolio-v8';
+const VERSION = 'aps-portfolio-v9';
 const PRECACHE = VERSION + '-precache';
 const RUNTIME = VERSION + '-runtime';
 
@@ -27,6 +27,7 @@ const CORE = [
   './assets/projects/myanmar-typing.svg',
   './assets/projects/myanmar-unicode-fonts.svg',
   './assets/projects/nwe-nyein.svg',
+  './assets/projects/system-properties.svg',
   './assets/projects/the-hostel-game.svg',
   './assets/projects/titanedu-game.svg',
   './assets/projects/yangon-ybs-guide.svg',
